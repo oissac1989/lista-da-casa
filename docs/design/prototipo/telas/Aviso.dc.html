@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Avisar ida ao mercado</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F6B3A}a:hover{color:#174F2B}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F7F2; color: #1A1C19; font-family: Roboto, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; gap: 4px; padding: 12px 16px 4px 8px; flex-shrink: 0">
+    <a href="Inicio.dc.html" aria-label="Fechar" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #1A1C19"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></a>
+    <h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 500">Avisar ida ao mercado</h1>
+  </header>
+
+  <div style="flex-grow: 1; overflow: hidden; display: flex; flex-direction: column; gap: 18px; padding: 10px 20px 0 20px">
+    <fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+      <legend style="font-size: 14px; color: #50584F; padding: 0; margin-bottom: 8px">Quem vai</legend>
+      <div style="display: flex; gap: 8px">
+        <button type="button" aria-pressed="true" style="height: 44px; padding: 0 16px 0 6px; border-radius: 22px; border: 2px solid #1F6B3A; background: #DCEFD9; color: #174F2B; font-size: 15px; font-weight: 500; font-family: inherit; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 15px; background: #1F6B3A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">A</span>Ana</button>
+        <button type="button" aria-pressed="false" style="height: 44px; padding: 0 16px 0 6px; border-radius: 22px; border: 1px solid #8A9386; background: #FFFFFF; color: #1A1C19; font-size: 15px; font-family: inherit; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 15px; background: #E1ECF7; color: #24527E; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">B</span>Beto</button>
+        <button type="button" aria-pressed="false" style="height: 44px; padding: 0 16px 0 6px; border-radius: 22px; border: 1px solid #8A9386; background: #FFFFFF; color: #1A1C19; font-size: 15px; font-family: inherit; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 15px; background: #FFE9D6; color: #8A4300; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">C</span>Cris</button>
+      </div>
+    </fieldset>
+
+    <fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+      <legend style="font-size: 14px; color: #50584F; padding: 0; margin-bottom: 8px">Quando</legend>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <button type="button" aria-pressed="false" style="height: 60px; border-radius: 14px; border: 1px solid #8A9386; background: #FFFFFF; color: #1A1C19; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-size: 15px; font-weight: 500">Hoje</span><span style="font-size: 13px; color: #50584F">sex, 31</span></button>
+        <button type="button" aria-pressed="true" style="height: 60px; border-radius: 14px; border: 2px solid #1F6B3A; background: #DCEFD9; color: #174F2B; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-size: 15px; font-weight: 700">Amanhã</span><span style="font-size: 13px">sáb, 1 nov</span></button>
+        <button type="button" aria-pressed="false" style="height: 60px; border-radius: 14px; border: 1px solid #8A9386; background: #FFFFFF; color: #1A1C19; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-size: 15px; font-weight: 500">Outro dia</span><span style="font-size: 13px; color: #50584F">calendário</span></button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="hora" style="font-size: 14px; color: #50584F">Hora</label>
+          <input id="hora" type="text" value="10:00" style="height: 48px; box-sizing: border-box; border: 1px solid #8A9386; border-radius: 12px; padding: 0 14px; font-size: 17px; font-family: inherit; color: #1A1C19; background: #FFFFFF">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="lista-aviso" style="font-size: 14px; color: #50584F">Lista</label>
+          <select id="lista-aviso" style="height: 48px; border: 1px solid #8A9386; border-radius: 12px; padding: 0 10px; font-size: 16px; font-family: inherit; background: #FFFFFF; color: #1A1C19"><option>Mercado</option><option>Farmácia</option><option>Churrasco de sábado</option></select>
+        </div>
+      </div>
+    </fieldset>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="msg" style="font-size: 14px; color: #50584F">Recado (opcional)</label>
+      <input id="msg" type="text" value="Alguém precisa de mais alguma coisa?" style="height: 48px; box-sizing: border-box; border: 1px solid #8A9386; border-radius: 12px; padding: 0 14px; font-size: 16px; font-family: inherit; color: #1A1C19; background: #FFFFFF">
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 14px; color: #50584F">Beto e Cris vão receber</span>
+      <div style="background: #FFFFFF; border: 1px solid #DDE2D8; border-radius: 18px; padding: 14px; display: flex; gap: 12px; box-shadow: 0 4px 14px rgba(20,40,25,0.10)">
+        <span style="width: 36px; height: 36px; border-radius: 10px; background: #1F6B3A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"></path></svg></span>
+        <span style="display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 13px; color: #50584F">Lista da Casa · agora</span>
+          <strong style="font-size: 15px">Ana vai ao mercado amanhã às 10h</strong>
+          <span style="font-size: 14px; line-height: 20px; color: #3F473E">Alguém precisa de mais alguma coisa? Adicione na lista Mercado.</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div style="flex-shrink: 0; padding: 12px 20px 20px 20px">
+    <a href="Inicio.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; border-radius: 28px; background: #1F6B3A; color: #FFFFFF; text-decoration: none; font-size: 17px; font-weight: 500">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+      Avisar a casa
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

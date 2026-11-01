@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Adicionar item (aquarela)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B4472F}a:hover{color:#8E3522}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF7EE; color: #3A2E24; font-family: 'Nunito Sans', system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; gap: 4px; padding: 14px 16px 6px 8px; flex-shrink: 0">
+    <a href="AquarelaLista.dc.html" aria-label="Fechar sem salvar" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #3A2E24"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></a>
+    <div style="display: flex; flex-direction: column; flex-grow: 1">
+      <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; line-height: 30px; font-weight: 600">Novo item</h1>
+      <span style="font-size: 13px; color: #6E6255">na lista Mercado</span>
+    </div>
+  </header>
+
+  <div style="flex-grow: 1; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 6px 20px 0 20px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="nome-aq" style="font-size: 14px; color: #6E6255">Item</label>
+      <input id="nome-aq" type="text" value="ce" style="height: 52px; box-sizing: border-box; border: 2px solid #B4472F; border-radius: 14px; padding: 0 16px; font-size: 18px; font-family: inherit; color: #3A2E24; background: #FFFDF8">
+      <div role="listbox" aria-label="Sugestões" style="background: #FFFDF8; border: 1px solid #E6DCCB; border-radius: 14px; display: flex; flex-direction: column; box-shadow: 0 6px 16px rgba(80,55,30,0.10); overflow: hidden">
+        <sc-for list="{{ sugs }}" as="s" hint-placeholder-count="2">
+          <button type="button" role="option" aria-selected="{{ s.selected }}" onClick="{{ s.pick }}" style="{{ s.style }}">
+            <img src="{{ s.img }}" alt="" width="44" height="44" style="width: 44px; height: 44px; flex-shrink: 0; mix-blend-mode: multiply">
+            <span style="flex-grow: 1; font-size: 17px; font-weight: 600">{{ s.name }}</span>
+            <span style="font-size: 12px; font-weight: 700; color: #3F5A2E; background: #E4EBDA; border-radius: 8px; padding: 3px 8px">Hortifrúti</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 16px; font-weight: 500; color: #6E6255">Vocês sempre compram</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{ favs }}" as="f" hint-placeholder-count="6">
+          <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 0; height: 88px; padding: 4px 0 6px 0; border: 1px solid #E6DCCB; border-radius: 14px; background: #FBF7EE; font-family: inherit; color: #3A2E24; font-size: 14px; font-weight: 600">
+            <img src="{{ f.img }}" alt="" width="58" height="58" style="width: 58px; height: 58px; mix-blend-mode: multiply">
+            {{ f.name }}
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <span style="font-size: 16px; font-weight: 600">Quantidade</span>
+      <div style="display: flex; align-items: center; gap: 4px; background: #FFFDF8; border: 1.5px solid #B9AC98; border-radius: 26px; height: 48px; padding: 0 2px">
+        <button type="button" aria-label="Diminuir quantidade" onClick="{{ dec }}" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: none; color: #3A2E24; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+        <span aria-live="polite" style="min-width: 36px; text-align: center; font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 600">{{ qty }}</span>
+        <button type="button" aria-label="Aumentar quantidade" onClick="{{ inc }}" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: none; color: #3A2E24; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+      </div>
+    </div>
+
+    <div role="group" aria-label="Unidade" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{ units }}" as="u" hint-placeholder-count="5">
+        <button type="button" aria-pressed="{{ u.pressed }}" onClick="{{ u.pick }}" style="{{ u.style }}">{{ u.label }}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="categoria-aq" style="font-size: 14px; color: #6E6255">Categoria</label>
+        <select id="categoria-aq" style="height: 48px; border: 1.5px solid #B9AC98; border-radius: 14px; padding: 0 10px; font-size: 16px; font-family: inherit; background: #FFFDF8; color: #3A2E24">
+          <option>Hortifrúti</option><option>Laticínios</option><option>Mercearia</option><option>Limpeza</option><option>Carnes</option>
+        </select>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="preco-aq" style="font-size: 14px; color: #6E6255">Preço total (opcional)</label>
+        <input id="preco-aq" type="text" placeholder="R$ 0,00" style="height: 48px; box-sizing: border-box; border: 1.5px solid #B9AC98; border-radius: 14px; padding: 0 12px; font-size: 16px; font-family: inherit; color: #3A2E24; background: #FFFDF8">
+      </div>
+    </div>
+  </div>
+
+  <div style="flex-shrink: 0; padding: 12px 20px 20px 20px">
+    <a href="AquarelaLista.dc.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 28px; background: #B4472F; color: #FFFFFF; text-decoration: none; font-size: 17px; font-weight: 700">Adicionar {{ chosen }} à lista</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { qty: 3, unit: 'un', sug: 'cebola' };
+  }
+  renderVals() {
+    var self = this;
+    var sugList = [
+      { id: 'cebola', name: 'Cebola roxa', img: '../imagens/aquarela/cebola-roxa.png' },
+      { id: 'cenoura', name: 'Cenoura', img: '../imagens/aquarela/cenoura.png' }
+    ];
+    var favs = [
+      { name: 'Arroz', img: '../imagens/aquarela/arroz.png' },
+      { name: 'Ovos', img: '../imagens/aquarela/ovos.png' },
+      { name: 'Banana', img: '../imagens/aquarela/banana.png' },
+      { name: 'Batata', img: '../imagens/aquarela/batata.png' },
+      { name: 'Alho', img: '../imagens/aquarela/alho.png' },
+      { name: 'Mel', img: '../imagens/aquarela/mel.png' }
+    ];
+    var units = ['un', 'kg', 'g', 'L', 'dúzia'];
+    var base = 'display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 4px 14px 4px 8px; border: none; text-align: left; font-family: inherit; color: #3A2E24; ';
+    var on = 'height: 44px; border-radius: 12px; border: 1.5px solid #3A2E24; background: #3A2E24; color: #FBF7EE; font-size: 15px; font-weight: 700; font-family: inherit; padding: 0';
+    var off = 'height: 44px; border-radius: 12px; border: 1.5px solid #B9AC98; background: #FFFDF8; color: #3A2E24; font-size: 15px; font-family: inherit; padding: 0';
+    var chosen = sugList.filter(function (s) { return s.id === self.state.sug; })[0];
+    return {
+      qty: this.state.qty,
+      chosen: chosen.name.toLowerCase(),
+      inc: function () { self.setState({ qty: self.state.qty + 1 }); },
+      dec: function () { self.setState({ qty: Math.max(1, self.state.qty - 1) }); },
+      favs: favs,
+      sugs: sugList.map(function (s) {
+        var sel = s.id === self.state.sug;
+        return {
+          name: s.name, img: s.img,
+          selected: sel ? 'true' : 'false',
+          style: base + (sel ? 'background: #F7E6DC' : 'background: #FFFDF8'),
+          pick: function () { self.setState({ sug: s.id }); }
+        };
+      }),
+      units: units.map(function (u) {
+        var sel = u === self.state.unit;
+        return { label: u, pressed: sel ? 'true' : 'false', style: sel ? on : off, pick: function () { self.setState({ unit: u }); } };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-10-31T21:00:00Z"},
+  "title": "Lista da Casa — protótipo",
+  "launch": {"view": "canvas", "page": "prototipo"},
+  "pages": [
+    {"id": "prototipo", "name": "Protótipo"},
+    {"id": "aquarela", "name": "Tema aquarela (futuro)"}
+  ],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 260, "w": 390, "h": 844, "title": "1. Boas-vindas e login", "is_interactive": true, "radius": 28},
+    "Casa.dc.html": {"x": 470, "y": 260, "w": 390, "h": 844, "title": "2. Criar ou entrar numa casa", "is_interactive": true, "radius": 28},
+    "Inicio.dc.html": {"x": 940, "y": 260, "w": 390, "h": 844, "title": "3. Início: minhas listas", "is_interactive": true, "radius": 28},
+    "Membros.dc.html": {"x": 1410, "y": 260, "w": 390, "h": 844, "title": "11. Casa e membros", "is_interactive": true, "radius": 28},
+    "Lista.dc.html": {"x": 0, "y": 1484, "w": 390, "h": 844, "title": "4. Lista aberta", "is_interactive": true, "radius": 28},
+    "Item.dc.html": {"x": 470, "y": 1484, "w": 390, "h": 844, "title": "5. Adicionar item", "is_interactive": true, "radius": 28},
+    "ModoMercado.dc.html": {"x": 940, "y": 1484, "w": 390, "h": 844, "title": "6. Modo mercado", "is_interactive": true, "radius": 28},
+    "Finalizar.dc.html": {"x": 1410, "y": 1484, "w": 390, "h": 844, "title": "7. Finalizar compra", "is_interactive": true, "radius": 28},
+    "Historico.dc.html": {"x": 0, "y": 2708, "w": 390, "h": 844, "title": "8. Histórico de preços", "is_interactive": true, "radius": 28},
+    "Orcamento.dc.html": {"x": 470, "y": 2708, "w": 390, "h": 844, "title": "9. Orçamento do mês", "is_interactive": true, "radius": 28},
+    "Aviso.dc.html": {"x": 940, "y": 2708, "w": 390, "h": 844, "title": "10. Avisar ida ao mercado", "is_interactive": true, "radius": 28},
+    "Vazia.dc.html": {"x": 1410, "y": 2708, "w": 390, "h": 844, "title": "12a. Lista vazia", "is_interactive": true, "radius": 28},
+    "Escuro.dc.html": {"x": 1880, "y": 2708, "w": 390, "h": 844, "title": "12b. Tema escuro e sem internet", "is_interactive": true, "radius": 28},
+    "AquarelaLista.dc.html": {"x": 0, "y": 260, "w": 390, "h": 844, "title": "A1. Lista aberta (tema aquarela)", "is_interactive": true, "radius": 28, "page": "aquarela"},
+    "AquarelaItem.dc.html": {"x": 470, "y": 260, "w": 390, "h": 844, "title": "A2. Adicionar item (tema aquarela)", "is_interactive": true, "radius": 28, "page": "aquarela"},
+    "AquarelaMercado.dc.html": {"x": 940, "y": 260, "w": 390, "h": 844, "title": "A3. Modo mercado (tema aquarela)", "is_interactive": true, "radius": 28, "page": "aquarela"}
+  },
+  "order": [
+    "Main.dc.html", "Casa.dc.html", "Inicio.dc.html", "Membros.dc.html",
+    "Lista.dc.html", "Item.dc.html", "ModoMercado.dc.html", "Finalizar.dc.html",
+    "Historico.dc.html", "Orcamento.dc.html", "Aviso.dc.html", "Vazia.dc.html", "Escuro.dc.html",
+    "AquarelaLista.dc.html", "AquarelaItem.dc.html", "AquarelaMercado.dc.html"
+  ],
+  "notes": {
+    "row1": {"x": 0, "y": 0, "text": "Entrar e organizar a casa", "kind": "title1", "maxW": 1800},
+    "row2": {"x": 0, "y": 1224, "text": "Lista e compra no mercado", "kind": "title1", "maxW": 1800},
+    "row3": {"x": 0, "y": 2448, "text": "Preços, orçamento, avisos e estados", "kind": "title1", "maxW": 2270},
+    "row4": {"x": 0, "y": 0, "text": "Tema aquarela: guardado para uma versão futura", "kind": "title1", "maxW": 1800, "page": "aquarela"},
+    "aqInfo": {"x": 1410, "y": 260, "w": 380, "fill": "orange", "size": "m", "page": "aquarela", "text": "Status: guardado, fora da versão atual.\n\nIdeia: oferecer como tema opcional em Configurações, ao lado do claro e do escuro.\n\nPara lançar:\n• ilustrar todo o catálogo no mesmo traço (faltam limpeza, carnes, padaria etc.)\n• criar a versão escura do tema\n• estender às outras telas (início, finalizar, histórico, orçamento)\n\nCores: papel #FBF7EE, tinta #3A2E24, terracota #B4472F, sálvia #4C6A3A, mel #855A0C.\nFontes: Fraunces (títulos) e Nunito Sans (texto)."}
+  },
+  "designSystems": []
+}

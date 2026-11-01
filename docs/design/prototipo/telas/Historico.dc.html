@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Histórico de preços</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F6B3A}a:hover{color:#174F2B}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F7F2; color: #1A1C19; font-family: Roboto, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; gap: 4px; padding: 12px 16px 4px 8px; flex-shrink: 0">
+    <a href="Lista.dc.html" aria-label="Voltar para a lista" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #1A1C19"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <div style="display: flex; flex-direction: column; flex-grow: 1">
+      <h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 500">Café torrado</h1>
+      <span style="font-size: 13px; color: #50584F">Mercearia · histórico de preços</span>
+    </div>
+  </header>
+
+  <div style="flex-grow: 1; overflow: hidden; display: flex; flex-direction: column; gap: 16px; padding: 8px 20px 0 20px">
+    <section style="background: #FFFFFF; border: 1px solid #DDE2D8; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 14px; color: #50584F">Última compra · 31 out</span>
+      <span style="font-size: 34px; font-weight: 700; line-height: 38px">R$ 36,00<span style="font-size: 18px; font-weight: 400; color: #50584F"> /kg</span></span>
+      <span style="font-size: 15px; color: #50584F">Pacote de 500 g por R$ 18,00</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
+        <span style="display: flex; align-items: center; gap: 6px; background: #FFE9D6; color: #5C2D00; border-radius: 10px; padding: 6px 10px; font-size: 14px; font-weight: 500">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>
+          6,5% desde a compra anterior
+        </span>
+        <span style="display: flex; align-items: center; gap: 6px; background: #FFE9D6; color: #5C2D00; border-radius: 10px; padding: 6px 10px; font-size: 14px; font-weight: 500">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>
+          12% em 7 semanas
+        </span>
+      </div>
+    </section>
+
+    <section aria-label="Preço por kg nas últimas 4 compras" style="background: #FFFFFF; border: 1px solid #DDE2D8; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 15px; font-weight: 500">Preço por kg</span>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: end; height: 170px">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 13px; color: #3F473E">32,10</span><span style="width: 100%; height: 96px; border-radius: 8px 8px 0 0; background: #A9D3A8"></span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 13px; color: #3F473E">34,00</span><span style="width: 100%; height: 118px; border-radius: 8px 8px 0 0; background: #A9D3A8"></span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 13px; color: #3F473E">33,80</span><span style="width: 100%; height: 115px; border-radius: 8px 8px 0 0; background: #A9D3A8"></span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 13px; font-weight: 700">36,00</span><span style="width: 100%; height: 140px; border-radius: 8px 8px 0 0; background: #1F6B3A"></span></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; text-align: center; font-size: 13px; color: #50584F; margin-top: -6px">
+        <span>14 set</span><span>28 set</span><span>12 out</span><span>31 out</span>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column">
+      <h2 style="margin: 0 4px 8px 4px; font-size: 15px; font-weight: 500; color: #50584F">Compras</h2>
+      <div style="background: #FFFFFF; border: 1px solid #DDE2D8; border-radius: 18px; display: flex; flex-direction: column; padding: 4px 16px">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 9px 0; font-size: 15px"><span style="display: flex; flex-direction: column"><span>31 out · 500 g</span><span style="font-size: 13px; color: #50584F">R$ 18,00</span></span><strong>R$ 36,00/kg</strong></div>
+        <div style="height: 1px; background: #E3E8DE"></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 9px 0; font-size: 15px"><span style="display: flex; flex-direction: column"><span>12 out · 500 g</span><span style="font-size: 13px; color: #50584F">R$ 16,90</span></span><span>R$ 33,80/kg</span></div>
+        <div style="height: 1px; background: #E3E8DE"></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 9px 0; font-size: 15px"><span style="display: flex; flex-direction: column"><span>28 set · 250 g</span><span style="font-size: 13px; color: #50584F">R$ 8,50 · pacote menor</span></span><span>R$ 34,00/kg</span></div>
+        <div style="height: 1px; background: #E3E8DE"></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 9px 0; font-size: 15px"><span style="display: flex; flex-direction: column"><span>14 set · 500 g</span><span style="font-size: 13px; color: #50584F">R$ 16,05</span></span><span>R$ 32,10/kg</span></div>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

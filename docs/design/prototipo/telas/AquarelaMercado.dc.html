@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Modo mercado (aquarela)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B4472F}a:hover{color:#8E3522}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF7EE; color: #3A2E24; font-family: 'Nunito Sans', system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; gap: 8px; padding: 14px 16px 4px 8px; flex-shrink: 0">
+    <a href="AquarelaLista.dc.html" aria-label="Sair do modo mercado" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #3A2E24"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></a>
+    <div style="display: flex; flex-direction: column; flex-grow: 1">
+      <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; line-height: 30px; font-weight: 600">Modo mercado</h1>
+      <span style="font-size: 14px; color: #6E6255">Mercado · tela fica ligada</span>
+    </div>
+  </header>
+
+  <div style="padding: 6px 20px 10px 20px; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0">
+    <span aria-live="polite" style="font-size: 18px; font-weight: 700">{{ done }} de 10 pegos</span>
+    <span style="height: 10px; border-radius: 5px; background: #EDE4D3; display: flex"><span style="{{ barStyle }}"></span></span>
+  </div>
+
+  <div style="flex-grow: 1; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 4px 16px">
+    <sc-for list="{{ items }}" as="it" hint-placeholder-count="7">
+      <button type="button" aria-pressed="{{ it.pressed }}" onClick="{{ it.toggle }}" style="{{ it.rowStyle }}">
+        <span style="{{ it.dotStyle }}">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+        </span>
+        <img src="{{ it.img }}" alt="" width="58" height="58" style="{{ it.imgStyle }}">
+        <span style="display: flex; flex-direction: column; flex-grow: 1; text-align: left; gap: 1px">
+          <span style="{{ it.nameStyle }}">{{ it.name }}</span>
+          <span style="font-size: 14px; color: #6E6255">{{ it.detail }}</span>
+        </span>
+        <span style="font-size: 15px; font-weight: 700; color: #3A2E24">{{ it.price }}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="flex-shrink: 0; background: #FFFDF8; border-top: 1px solid #E6DCCB; padding: 14px 20px 20px 20px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <div style="display: flex; flex-direction: column"><span style="font-size: 14px; color: #6E6255">No carrinho</span><span aria-live="polite" style="font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600">{{ cart }}</span></div>
+      <div style="display: flex; flex-direction: column"><span style="font-size: 14px; color: #6E6255">Resta no orçamento</span><span style="font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600; color: #4C6A3A">{{ left }}</span></div>
+    </div>
+    <a href="Finalizar.dc.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 28px; background: #B4472F; color: #FFFFFF; text-decoration: none; font-size: 17px; font-weight: 700">Finalizar compra</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { picked: {} };
+  }
+  renderVals() {
+    var self = this;
+    var list = [
+      { id: 'tomate', name: 'Tomate', detail: '1 kg · Hortifrúti', cents: 749, img: '../imagens/aquarela/tomate.png' },
+      { id: 'cenoura', name: 'Cenoura', detail: '500 g · com rama', cents: 320, img: '../imagens/aquarela/cenoura.png' },
+      { id: 'cebola', name: 'Cebola roxa', detail: '3 un · Hortifrúti', cents: 0, img: '../imagens/aquarela/cebola-roxa.png' },
+      { id: 'banana', name: 'Banana prata', detail: '1 dúzia', cents: 890, img: '../imagens/aquarela/banana.png' },
+      { id: 'leite', name: 'Leite integral', detail: '6 L · de sempre', cents: 3294, img: '../imagens/aquarela/leite.png' },
+      { id: 'queijo', name: 'Muçarela', detail: '300 g · fatiado', cents: 1497, img: '../imagens/aquarela/queijo.png' },
+      { id: 'azeite', name: 'Azeite', detail: '500 ml · extravirgem', cents: 3990, img: '../imagens/aquarela/azeite.png' }
+    ];
+    function brl(c) {
+      var s = (c / 100).toFixed(2).split('.');
+      return 'R$ ' + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + s[1];
+    }
+    var picked = this.state.picked;
+    var count = 3;
+    var cart = 2850;
+    list.forEach(function (i) { if (picked[i.id]) { count += 1; cart += i.cents; } });
+    var rowBase = 'display: flex; align-items: center; gap: 10px; width: 100%; min-height: 68px; box-sizing: border-box; padding: 4px 14px 4px 10px; border-radius: 18px; font-family: inherit; color: #3A2E24; ';
+    return {
+      done: count,
+      barStyle: 'width: ' + Math.round(count / 10 * 100) + '%; border-radius: 5px; background: #4C6A3A',
+      cart: brl(cart),
+      left: brl(120000 - 74230 - cart),
+      items: list.map(function (i) {
+        var on = !!picked[i.id];
+        return {
+          name: i.name,
+          img: i.img,
+          detail: i.detail,
+          price: i.cents ? brl(i.cents) : 'sem preço',
+          pressed: on ? 'true' : 'false',
+          rowStyle: rowBase + (on ? 'background: #E4EBDA; border: 1px solid #C9D6BA' : 'background: #FFFDF8; border: 1px solid #E6DCCB'),
+          imgStyle: 'width: 58px; height: 58px; flex-shrink: 0; mix-blend-mode: multiply; ' + (on ? 'opacity: 0.55' : ''),
+          dotStyle: 'width: 40px; height: 40px; border-radius: 20px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box; ' + (on ? 'background: #4C6A3A; color: #FFFFFF' : 'border: 2.5px solid #8C7B68; color: transparent'),
+          nameStyle: 'font-size: 19px; line-height: 23px; font-weight: 700; ' + (on ? 'text-decoration: line-through; color: #6E6255' : ''),
+          toggle: function () {
+            var next = Object.assign({}, self.state.picked);
+            next[i.id] = !next[i.id];
+            self.setState({ picked: next });
+          }
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>
