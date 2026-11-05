@@ -1,0 +1,27 @@
+name: lista_da_casa
+description: "Lista de compras compartilhada da casa (Android, offline)."
+publish_to: 'none'
+
+# Versão: minor por fase do ROADMAP, patch por correção. O número depois do +
+# é o versionCode do Android e só cresce.
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.7
+
+# Versões fixadas (sem ^): atualizar é uma decisão, não um acidente.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: 3.4.3
+  package_info_plus: 10.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 6.0.0
+
+flutter:
+  uses-material-design: true

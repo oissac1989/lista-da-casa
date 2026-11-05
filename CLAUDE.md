@@ -16,7 +16,7 @@ App Android (Flutter + Firebase) para a família montar listas de compras juntas
 - **Flutter** (canal stable, Dart 3) só para Android · **Firebase**: Auth (Google), Cloud Firestore com cache offline, Security Rules, FCM e Cloud Functions (fase 11) · **Emulator Suite** (exige JDK 21) para desenvolver e testar · Windows 10 + Git Bash. Versões fixadas no `pubspec.yaml` a partir da fase 1.
 - Ambiente: `docs/ambiente-windows.md`.
 - Comandos (valem a partir da fase 1, na raiz do projeto):
-  - **check**: `dart format --output=none --set-exit-if-changed . && dart analyze`
+  - **check**: `dart format --output=none --set-exit-if-changed . && dart analyze --fatal-infos`
   - **test**: `flutter test` (domínio e widgets) · testes das Security Rules no emulador a partir da fase 3
   - **build**: `flutter build apk --release`
   - **dev**: `flutter run` (celular por USB ou emulador; `flutter devices` lista os dois)
