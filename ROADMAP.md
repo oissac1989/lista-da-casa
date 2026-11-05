@@ -35,6 +35,10 @@ Estas observações apontam riscos a resolver nas fases indicadas. Não alteram 
 ## [ ] Fase 1 — Esqueleto do app · `fase-1-esqueleto`
 **Entregas:** `flutter create` (só Android), pastas em camadas, lints, hook de lint, `/verify` e rule de UI adaptadas, CI, tela "Sobre" com versão e tema claro/escuro. ADR 0006 do gerenciamento de estado.
 **Pronto quando:** o app abre no emulador e a CI está verde.
+**Andamento (2026-11-04):** applicationId `br.com.oissac.listadacasa`; Riverpod (ADR 0006); app abre no emulador (início e "Sobre" com 0.1.0 (1), tema claro e escuro); 59 testes passando; agent-qa APROVADO. NDK 28.2 instalado no SDK (o build exige).
+**Pendências:**
+- Resolvido: hook `dart_lint.py` ligado no `.claude/settings.json`; borda de campo clara escurecida para `#838C7F` (passa 3:1 no fundo, no painel e na barra inferior); `docs/mapa-do-codigo.md` criado; repositório público `oissac1989/lista-da-casa` com CI.
+- Release ainda assina com a chave de debug (padrão do template): criar keystore própria (fora do git, com backup) antes de instalar o APK nos celulares da casa. Fazer na fase 2, junto com a SHA-1 do Firebase.
 
 **Prompt da próxima fase:**
 > Fase 2 da Lista da Casa: Firebase dev + login. Leia `CLAUDE.md`, `ROADMAP.md` (fase 2) e o ADR 0003. Crie a branch `fase-2-firebase-login`. Me guie no console do Firebase para criar os projetos `lista-da-casa-dev` e `lista-da-casa-prod` (Firestore em `southamerica-east1`, Authentication com Google), sem ativar o plano Blaze. Rode `flutterfire configure` para os dois projetos com seleção por flavor/ambiente (dev por padrão), registrando a SHA-1 da chave de debug. Implemente login com Google e sair, configure o Emulator Suite (Auth + Firestore) com `firebase.json` e crie os usuários de teste do emulador (dono, membro, de fora) por script. Nenhuma credencial real em teste. Pronto quando o login funcionar no emulador e no projeto dev. Valide com o `agent-qa` e o `security-auditor`.

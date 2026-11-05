@@ -4,6 +4,8 @@ Fonte única dos padrões visuais. **Descreva o que o código faz**; ao mudar um
 
 > **Estado em 2026-10-31:** ainda não há código. Este arquivo registra o **protótipo aprovado pelo usuário** em 2026-10-31. As telas e as imagens estão em [`docs/design/prototipo/`](../design/prototipo/README.md). Quando o app for implementado (fase 1 em diante), os valores daqui viram o tema do Flutter (`ThemeData`/`ColorScheme`). Se o código precisar divergir, atualize este arquivo no mesmo commit.
 
+> **No código (fase 1, 2026-11-04):** os tokens de cor estão em `lib/presentation/theme/app_colors.dart` (um `ColorScheme` por tema) e o tema em `lib/presentation/theme/app_theme.dart`. O app segue o tema do sistema. Mapeamento: fundo → `surface`; painel → `surfaceContainerLowest`/`Low`; barra inferior → `surfaceContainer`; trilho → `surfaceContainerHighest`; texto secundário → `onSurfaceVariant`; borda de campo → `outline`; borda de painel → `outlineVariant`; indicador da navegação → `secondaryContainer`; aviso → `tertiaryContainer`/`onTertiaryContainer`; marca de 80% → `tertiary`. **Valores novos, que não estavam no protótipo:** `onError` (`#FFFFFF` / `#4A120C`) e `errorContainer` (claro `#FBE3E0`, o container de Carnes; escuro `#4A120C`). O teste `test/presentation/theme/contrast_test.dart` mede as combinações da tabela de contraste nos dois temas; ele falha se um token novo não passar. As cores de categoria entram como `ThemeExtension` na fase 5.
+
 ## Princípios
 1. **Usável no mercado com uma mão.** As ações principais ficam embaixo, os alvos de toque têm pelo menos 48 dp e o texto é grande.
 2. **Leitura rápida.** Cada categoria tem cor própria e um ícone do produto. Item pego fica riscado e vai para o fim. Um avatar mostra quem adicionou.
@@ -24,7 +26,7 @@ Fonte única dos padrões visuais. **Descreva o que o código faz**; ao mudar um
 | Texto secundário | `#50584F` | `#B4BAB0` | Detalhes, quantidades, datas |
 | Texto terciário | `#3F473E` | `#B4BAB0` | Itens riscados e ícones inativos |
 | Borda de painel | `#DDE2D8` | `#343A32` | Contorno de cartões |
-| Borda de campo/controle | `#8A9386` | `#8C9488` | Campos, chips e círculo de marcar |
+| Borda de campo/controle | `#838C7F` | `#8C9488` | Campos, chips e círculo de marcar |
 | Primária | `#1F6B3A` | `#8ED6A0` | Botão principal, links, valores positivos |
 | Primária ao pressionar/hover | `#174F2B` | `#B5E8C1` | Estado ativo |
 | Texto sobre a primária | `#FFFFFF` | `#0B3A1C` | Rótulo do botão principal |
@@ -56,7 +58,9 @@ Calculado em 2026-10-31 a partir dos valores finais acima.
 | Claro: primária `#1F6B3A` / fundo `#F6F7F2` | 6,1:1 | passa |
 | Claro: branco / botão primário `#1F6B3A` | 6,5:1 | passa |
 | Claro: `#174F2B` / container primário `#DCEFD9` | 7,9:1 | passa |
-| Claro: borda de campo `#8A9386` / painel `#FFFFFF` | 3,2:1 | passa (mín. 3:1) |
+| Claro: borda de campo `#838C7F` / painel `#FFFFFF` | 3,5:1 | passa (mín. 3:1) |
+| Claro: borda de campo `#838C7F` / fundo `#F6F7F2` | 3,2:1 | passa (mín. 3:1) |
+| Claro: borda de campo `#838C7F` / barra inferior `#EDF0E8` | 3,0:1 | passa (mín. 3:1) |
 | Claro: aviso `#5C2D00` / `#FFE9D6` | 9,8:1 | passa |
 | Claro: marca 80% `#8A4300` / trilho `#E3E8DE` | 5,8:1 | passa (mín. 3:1) |
 | Claro: categorias sobre `#FFFFFF` (Hortifrúti, Padaria, Laticínios, Limpeza, Carnes) | 6,5 a 8,5:1 | passa |
@@ -68,7 +72,7 @@ Calculado em 2026-10-31 a partir dos valores finais acima.
 | Escuro: borda de campo `#8C9488` / painel `#262B25` | 4,6:1 | passa (mín. 3:1) |
 | Escuro: categorias sobre `#262B25` | 7,4 a 8,5:1 | passa |
 
-A borda de campo do tema claro, com 3,2:1, está perto do limite. Não clareie esse tom.
+A borda de campo do tema claro era `#8A9386` no protótipo e dava só 2,96:1 sobre o fundo da página. Em 2026-11-04 ela foi escurecida para `#838C7F`, que passa sobre o fundo, o painel e a barra inferior. Ainda está perto do limite: não clareie esse tom.
 
 ### Tipografia
 - **Família:** Roboto, a fonte padrão do Android, nos pesos 400, 500 e 700. No app, use a fonte do sistema e não baixe fonte.

@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'fase-*']
+  pull_request:
+
+# Só leitura: a CI não grava nada no repositório.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-e-testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Actions fixadas por SHA (a tag pode ser movida; o SHA não).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: 3.47.9 # mesma versão do ambiente (ROADMAP, fase 0)
+          cache: true
+
+      - name: Dependências
+        run: flutter pub get
+
+      - name: Formatação
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Análise
+        run: dart analyze --fatal-infos
+
+      - name: Testes
+        run: flutter test --reporter=github

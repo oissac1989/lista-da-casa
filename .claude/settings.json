@@ -24,5 +24,19 @@
       "Bash(wget * | *)"
     ]
   },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/dart_lint.py\"",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  },
   "enableAllProjectMcpServers": false
 }
