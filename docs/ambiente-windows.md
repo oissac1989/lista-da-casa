@@ -81,13 +81,40 @@ npm install -g firebase-tools
 firebase --version
 ```
 
-O login (`firebase login`) fica para a fase 2.
+Login (uma vez por PC, no PowerShell, abre o navegador): `firebase login`. A conta logada é a dona dos projetos `lista-da-casa-dev` e `lista-da-casa-prod`.
 
-## 6. FlutterFire CLI
+## 6. FlutterFire CLI (opcional)
+
+Não é usado: a configuração do Firebase vem do `google-services.json` de cada flavor (ADR 0007). Só volta a ser preciso se o app ganhar iOS ou web.
+
+## 6.1 Firebase no dia a dia (a partir da fase 2)
+
+O app tem dois flavors: `dev` (padrão, instala como "Lista da Casa DEV", projeto `lista-da-casa-dev`) e `prod` ("Lista da Casa", projeto `lista-da-casa-prod`).
 
 ```powershell
-dart pub global activate flutterfire_cli
-flutterfire --version
+flutter run                                   # dev, falando com o projeto dev na nuvem
+flutter run --flavor prod                     # prod (o login Google só funciona com a SHA-1 da keystore de release)
+```
+
+Com o Emulator Suite (Firebase no PC, sem tocar na nuvem):
+
+```powershell
+firebase emulators:start --only auth,firestore   # terminal 1; painel em http://127.0.0.1:4000
+python tool/seed_emulador.py                     # terminal 2: cria dono, membro e de fora
+flutter run --dart-define=USE_EMULATOR=true      # aparecem os botões dos usuários de teste
+```
+
+- No emulador do Android o app chega ao PC por `10.0.2.2` (padrão). Num celular por USB: `adb reverse tcp:9099 tcp:9099` e acrescente `--dart-define=EMULATOR_HOST=127.0.0.1`.
+- Portas: Auth 9099, Firestore 8085, painel 4000, todas só em `127.0.0.1`.
+- Ao alternar o mesmo app entre emulador e nuvem, toque em "Sair da conta" antes: a sessão guardada de um não vale no outro.
+
+Registrar a impressão digital de uma chave nova (ex.: keystore de release) no Firebase:
+
+```powershell
+keytool -list -v -keystore <arquivo.jks> -alias <alias>        # mostra SHA1 e SHA256
+firebase apps:list ANDROID --project lista-da-casa-prod        # pega o App ID
+firebase apps:android:sha:create <App ID> <SHA1 sem os dois-pontos> --project lista-da-casa-prod
+firebase apps:sdkconfig ANDROID <App ID> --project lista-da-casa-prod -o android/app/src/prod/google-services.json
 ```
 
 ## 7. Celular por USB (opcional)
@@ -122,15 +149,14 @@ flutter emulators
 adb devices
 java -version
 firebase --version
-flutterfire --version
+firebase login:list
 ```
 
 ## Problemas comuns
 
 | Sintoma | O que fazer |
 |---|---|
-| `flutter`, `adb` ou `flutterfire` "não é reconhecido" | Feche e abra o terminal. Se for no VS Code/Claude Code, reinicie o Windows. Se continuar, confira o passo 4 do PATH. |
-| `flutterfire: command not found` no Git Bash | Ele é um `.bat`; no Git Bash chame `flutterfire.bat`. No PowerShell, `flutterfire` funciona. |
+| `flutter` ou `adb` "não é reconhecido" | Feche e abra o terminal. Se for no VS Code/Claude Code, reinicie o Windows. Se continuar, confira o passo 4 do PATH. |
 | `flutter doctor --android-licenses` diz que "--licenses option is no longer needed" | Não é erro: as licenças já foram aceitas pelo assistente do Android Studio. Confira com `flutter doctor -v` ("All Android licenses accepted"). |
 | `firebase : ... a execução de scripts foi desabilitada neste sistema` | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` e abra o terminal de novo. |
 | Doctor: "cmdline-tools component is missing" | Passo 3, item 2 (Android SDK Command-line Tools). |
@@ -138,3 +164,6 @@ flutterfire --version
 | Emulador não liga ou reclama de aceleração | Passo 1: SVM na BIOS e WHPX ativados, depois reinicie. |
 | `adb devices` mostra `unauthorized` | Desbloqueie o celular e aceite a pergunta de depuração. Se não aparecer, em Opções do desenvolvedor use "Revogar autorizações de depuração USB" e reconecte. |
 | `adb devices` não mostra nada | Troque o cabo (alguns só carregam) ou a porta USB. Celular Samsung pode precisar do "Samsung USB Driver"; Pixel, do "Google USB Driver" (SDK Manager → SDK Tools). |
+| `firebase projects:create` falha com 403 "caller does not have permission" | A conta ainda não aceitou os termos do Firebase: abra console.firebase.google.com, aceite e use "Add Firebase to Google Cloud project". |
+| `firebase emulators:start`: "Could not start ... port taken" | Outro programa usa a porta. `netstat -ano \| findstr :8085` mostra o PID; feche esse programa ou troque a porta no `firebase.json`. |
+| Login: "O login com Google não está configurado neste aparelho" | A SHA-1 da chave que assinou o APK não está no projeto do flavor. Registre-a (seção 6.1) e baixe o `google-services.json` de novo. |

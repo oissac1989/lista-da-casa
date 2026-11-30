@@ -45,12 +45,24 @@ Estas observações apontam riscos a resolver nas fases indicadas. Não alteram 
 
 ---
 
-## [ ] Fase 2 — Firebase dev + login · `fase-2-firebase-login`
+## [x] Fase 2 — Firebase dev + login · `fase-2-firebase-login`
 **Entregas:** projetos dev/prod no console, `flutterfire configure`, login Google, Emulator Suite e usuários de teste.
 **Pronto quando:** o login funciona no emulador e no projeto dev.
+**Concluída em 2026-11-30 (v0.2.0):** projetos `lista-da-casa-dev` e `lista-da-casa-prod` (Firestore em `southamerica-east1`, modo produção, plano Spark; Auth só com Google); flavors `dev` (padrão) e `prod`; login Google e "Sair da conta"; Emulator Suite (Auth 9099, Firestore 8085, painel 4000) com `tool/seed_emulador.py`. Testado: usuário de teste no emulador, sair, sessão guardada ao reabrir e login Google real no dev (AVD). 100 testes; agent-qa e security-auditor com achados corrigidos; regras de bloqueio total publicadas no dev.
+- Desvio do plano: sem `flutterfire configure`/`firebase_options.dart`; a configuração vem do `google-services.json` de cada flavor (ADR 0007) — uma ferramenta e um arquivo a menos.
+- Offline no login: quem já entrou abre o app logado sem rede (sessão guardada no aparelho); o primeiro acesso exige internet e mostra "Sem internet. Para entrar pela primeira vez, conecte-se e tente de novo."
+
+**Pendências:**
+- Keystore de release (fora do git, com backup) e registro da SHA-1 dela no `lista-da-casa-prod`; até lá o login Google do prod não funciona e o build `prodRelease` falha de propósito (ver `docs/ambiente-windows.md`, seção 6.1).
+- Restringir a chave de API do `google-services.json` nos dois projetos (lista de APIs; no dev também pacote + SHA-1) antes do push, porque o repositório é público.
+- Publicar `firestore.rules` no prod (`firebase deploy --only firestore:rules --project prod`) só com confirmação; o banco foi criado em modo produção, que já nega tudo.
+- Conferir no console que o Storage não foi ativado (ou está com tudo bloqueado) nos dois projetos.
+- Sugestão do security-auditor: negar ao agente a leitura de `key.properties`, `*.jks` e `*.keystore` em `.claude/settings.json` antes de criar a keystore (decisão do usuário).
+- Avaliar App Check (Play Integrity) antes da fase 12: barra clientes que não sejam o app oficial.
+- Aviso de build: `firebase_auth` e `firebase_core` ainda aplicam o Kotlin Gradle Plugin; versões futuras do Flutter vão exigir atualização desses plugins.
 
 **Prompt da próxima fase:**
-> Fase 3 da Lista da Casa: casa e convite. Leia `CLAUDE.md`, `ROADMAP.md` (fase 3), o ADR 0003 e a seção 6 do `docs/plano-v1.md` (modelo de dados). Crie a branch `fase-3-casa-convite`. Implemente criar casa, entrar numa casa por código ou link (e QR code, se couber), ver membros e sair da casa, seguindo as telas 2 e 11 do protótipo. Escreva as Security Rules de `households` e `users` (quem é de fora não lê nem escreve nada; o campo `plano` não pode ser gravado pelo app) e os testes de regra no emulador com `@firebase/rules-unit-testing`, rodando também na CI. Pronto quando dois aparelhos (dois emuladores, ou emulador + celular) estiverem na mesma casa e os testes de regra passarem. Valide com o `agent-qa`, o `security-auditor` e o `agent-ux`.
+> Fase 3 da Lista da Casa: casa e convite. Leia `CLAUDE.md`, `ROADMAP.md` (fase 3), o ADR 0003 e a seção 6 do `docs/plano-v1.md` (modelo de dados). Crie a branch `fase-3-casa-convite`. Implemente criar casa, entrar numa casa por código ou link (e QR code, se couber), ver membros e sair da casa, seguindo as telas 2 e 11 do protótipo. Ligue também o Firestore ao emulador no modo `USE_EMULATOR` (`useFirestoreEmulator`, porta 8085, em `lib/infrastructure/firebase/firebase_setup.dart`). Escreva as Security Rules de `households` e `users` (estar logado não basta: toda regra confere se a pessoa é membro da casa; quem é de fora não lê nem escreve nada; o campo `plano` não pode ser gravado pelo app) e os testes de regra no emulador com `@firebase/rules-unit-testing`, rodando também na CI. Pronto quando dois aparelhos (dois emuladores, ou emulador + celular) estiverem na mesma casa e os testes de regra passarem. Valide com o `agent-qa`, o `security-auditor` e o `agent-ux`.
 
 ---
 

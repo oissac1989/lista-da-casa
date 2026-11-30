@@ -34,3 +34,7 @@ app.*.map.json
 *.jks
 *.keystore
 key.properties
+
+# Firebase (cache local do CLI e dados exportados do emulador)
+.firebase/
+emulator-data/
