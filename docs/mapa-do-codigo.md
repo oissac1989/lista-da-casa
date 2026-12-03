@@ -30,6 +30,7 @@ Camadas de `lib/`: `domain` (regras puras) → `application` (interfaces e provi
 | CI (format, analyze, testes) | `.github/workflows/ci.yml` |
 | Hook do Claude Code: format + analyze no arquivo editado | `.claude/hooks/dart_lint.py`, ligado em `.claude/settings.json` |
 | Validação média (`/verify`) | `.claude/skills/verify/SKILL.md` |
+| Commit, merge e push com confirmação (`/entregar`) | `.claude/skills/entregar/SKILL.md` |
 | Regra de UI e acessibilidade | `.claude/rules/ui-acessibilidade.md` |
 
 ## Firebase
