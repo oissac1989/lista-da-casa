@@ -1,23 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lista_da_casa/application/app_info/app_version_providers.dart';
 import 'package:lista_da_casa/domain/app_info/app_version.dart';
-import 'package:lista_da_casa/presentation/app.dart';
 
-class _FakeVersionSource implements AppVersionSource {
-  _FakeVersionSource(this._result);
-
-  final Future<AppVersion> Function() _result;
-
-  @override
-  Future<AppVersion> read() => _result();
-}
-
-Widget _app(AppVersionSource source) => ProviderScope(
-  overrides: [appVersionSourceProvider.overrideWithValue(source)],
-  child: const ListaDaCasaApp(),
-);
+import '../support/fakes.dart';
 
 Future<void> _openAbout(WidgetTester tester) async {
   await tester.tap(find.byTooltip('Sobre o app'));
@@ -25,20 +10,20 @@ Future<void> _openAbout(WidgetTester tester) async {
 }
 
 void main() {
-  final ok = _FakeVersionSource(
-    () async => const AppVersion(version: '0.1.0', buildNumber: '1'),
-  );
-
-  testWidgets('início abre com título e botão Sobre', (tester) async {
-    await tester.pumpWidget(_app(ok));
+  testWidgets('início abre com título, saudação e botões', (tester) async {
+    await tester.pumpWidget(testApp());
+    await tester.pumpAndSettle();
 
     expect(find.text('Lista da Casa'), findsOneWidget);
     expect(find.text('Listas'), findsOneWidget);
+    expect(find.text('Olá, Maria'), findsOneWidget);
     expect(find.byTooltip('Sobre o app'), findsOneWidget);
+    expect(find.byTooltip('Sair da conta'), findsOneWidget);
   });
 
   testWidgets('Sobre mostra a versão instalada', (tester) async {
-    await tester.pumpWidget(_app(ok));
+    await tester.pumpWidget(testApp());
+    await tester.pumpAndSettle();
     await _openAbout(tester);
 
     expect(find.text('Sobre'), findsOneWidget);
@@ -47,15 +32,21 @@ void main() {
 
   testWidgets('Sobre avisa quando a versão não pode ser lida', (tester) async {
     await tester.pumpWidget(
-      _app(_FakeVersionSource(() async => throw StateError('falhou'))),
+      testApp(
+        version: FakeVersionSource(
+          () => Future<AppVersion>.error(StateError('falhou')),
+        ),
+      ),
     );
+    await tester.pumpAndSettle();
     await _openAbout(tester);
 
     expect(find.text('Versão indisponível'), findsOneWidget);
   });
 
   testWidgets('botão de voltar está em português', (tester) async {
-    await tester.pumpWidget(_app(ok));
+    await tester.pumpWidget(testApp());
+    await tester.pumpAndSettle();
     await _openAbout(tester);
 
     expect(find.byTooltip('Voltar'), findsOneWidget);
@@ -67,7 +58,18 @@ void main() {
       addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
       final handle = tester.ensureSemantics();
 
-      await tester.pumpWidget(_app(ok));
+      // Login (com os botões do emulador, para testar todos).
+      await tester.pumpWidget(
+        testApp(auth: FakeAuthRepository(supportsTestUsers: true)),
+      );
+      await tester.pumpAndSettle();
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+      // Início e Sobre.
+      await tester.pumpWidget(testApp());
+      await tester.pumpAndSettle();
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
       await expectLater(tester, meetsGuideline(textContrastGuideline));

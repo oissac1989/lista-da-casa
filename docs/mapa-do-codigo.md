@@ -6,9 +6,10 @@ Camadas de `lib/`: `domain` (regras puras) → `application` (interfaces e provi
 
 | Funcionalidade | Arquivos principais | Testes |
 |---|---|---|
-| Inicialização e ligação das dependências | `lib/main.dart` | `test/presentation/app_test.dart` |
+| Inicialização e ligação das dependências | `lib/main.dart` · Firebase e modo emulador `lib/infrastructure/firebase/firebase_setup.dart` | `test/presentation/app_test.dart` |
 | Raiz do app (tema, idioma pt-BR) | `lib/presentation/app.dart` | `test/presentation/app_test.dart` |
 | Tema claro/escuro e tokens de cor | `lib/presentation/theme/app_colors.dart`, `lib/presentation/theme/app_theme.dart` | `test/presentation/theme/contrast_test.dart`, `test/presentation/theme/contrast_extra_test.dart` |
+| Login com Google, sair e usuários de teste do emulador | domínio `lib/domain/auth/app_user.dart`, `lib/domain/auth/auth_failure.dart` · interface e providers `lib/application/auth/auth_repository.dart` · Firebase `lib/infrastructure/auth/firebase_auth_repository.dart` · telas `lib/presentation/auth/auth_gate.dart`, `lib/presentation/auth/login_screen.dart` | `test/domain/auth/app_user_test.dart`, `test/infrastructure/auth/firebase_auth_repository_test.dart`, `test/presentation/auth/login_test.dart`, `test/presentation/auth/auth_gate_test.dart` (fakes em `test/support/fakes.dart`) |
 | Início (provisório até a fase 4) | `lib/presentation/home/home_screen.dart` | `test/presentation/app_test.dart`, `test/presentation/app_text_scale_test.dart` |
 | Versão do app e tela "Sobre" | domínio `lib/domain/app_info/app_version.dart` · interface e providers `lib/application/app_info/app_version_providers.dart` · leitura real `lib/infrastructure/app_info/package_info_app_version_source.dart` · tela `lib/presentation/about/about_screen.dart` | `test/domain/app_info/app_version_test.dart`, `test/presentation/app_test.dart` |
 | Regras de dependência entre camadas | — | `test/architecture/camadas_test.dart` |
@@ -16,8 +17,10 @@ Camadas de `lib/`: `domain` (regras puras) → `application` (interfaces e provi
 ## Android
 | O quê | Arquivo |
 |---|---|
-| applicationId, namespace, assinatura | `android/app/build.gradle.kts` |
-| Nome exibido e permissões | `android/app/src/main/AndroidManifest.xml` |
+| applicationId, namespace, flavors dev/prod, assinatura | `android/app/build.gradle.kts` (chave de release em `android/key.properties`, fora do git) |
+| Configuração do Firebase por flavor (ADR 0007) | `android/app/src/dev/google-services.json`, `android/app/src/prod/google-services.json`; plugin em `android/settings.gradle.kts` |
+| HTTP liberado só para o emulador, só no devDebug | `android/app/src/devDebug/AndroidManifest.xml`, `android/app/src/devDebug/res/xml/network_security_config.xml` |
+| Nome exibido (por flavor) e permissões | `android/app/src/main/AndroidManifest.xml` |
 
 ## Ferramentas do projeto
 | O quê | Arquivo |
@@ -28,3 +31,12 @@ Camadas de `lib/`: `domain` (regras puras) → `application` (interfaces e provi
 | Hook do Claude Code: format + analyze no arquivo editado | `.claude/hooks/dart_lint.py`, ligado em `.claude/settings.json` |
 | Validação média (`/verify`) | `.claude/skills/verify/SKILL.md` |
 | Regra de UI e acessibilidade | `.claude/rules/ui-acessibilidade.md` |
+
+## Firebase
+| O quê | Arquivo |
+|---|---|
+| Apelidos dos projetos (dev padrão, prod) | `.firebaserc` |
+| Emulator Suite (portas), local do Firestore | `firebase.json` |
+| Security Rules (tudo bloqueado até a fase 3) | `firestore.rules` |
+| Índices do Firestore | `firestore.indexes.json` |
+| Usuários de teste do emulador (dono, membro, de fora) | `tool/seed_emulador.py` |

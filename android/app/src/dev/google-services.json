@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "605609919698",
+    "project_id": "lista-da-casa-dev",
+    "storage_bucket": "lista-da-casa-dev.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:605609919698:android:94db71e12e01a806aed90b",
+        "android_client_info": {
+          "package_name": "br.com.oissac.listadacasa.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "605609919698-71hsrb43pt67u18cuneujf7gvjkdpiac.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "br.com.oissac.listadacasa.dev",
+            "certificate_hash": "0dac9201a4f7d0465c25c381693f56de8b286e28"
+          }
+        },
+        {
+          "client_id": "605609919698-0o0qig7mi2hfn4f03fgoc6okh3dsetms.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDc1c4Kv-2MgMCWuvgyRUX5Fx2I3feKq18"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "605609919698-0o0qig7mi2hfn4f03fgoc6okh3dsetms.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

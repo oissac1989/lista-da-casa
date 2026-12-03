@@ -2,9 +2,10 @@
     <!-- Firebase (login e sincronização) no APK de release; debug/profile já têm. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="Lista da Casa"
+        android:label="${appLabel}"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false">
         <activity
             android:name=".MainActivity"
             android:exported="true"

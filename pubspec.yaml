@@ -4,18 +4,21 @@ publish_to: 'none'
 
 # Versão: minor por fase do ROADMAP, patch por correção. O número depois do +
 # é o versionCode do Android e só cresce.
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: ^3.13.7
 
 # Versões fixadas (sem ^): atualizar é uma decisão, não um acidente.
 dependencies:
+  firebase_auth: 7.0.1
+  firebase_core: 5.1.0
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: 3.4.3
+  google_sign_in: 7.2.0
   package_info_plus: 10.2.2
 
 dev_dependencies:
@@ -25,3 +28,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # `flutter run` sem --flavor usa o dev: nunca cair no prod por esquecimento.
+  default-flavor: dev

@@ -1,0 +1,18 @@
+# Configuração do gitleaks (verificador de segredos do hook pre-push).
+# Usa as regras padrão e libera só a chave de API do Firebase nos
+# google-services.json: ela vai dentro do APK, não é segredo e está restrita
+# às APIs do Firebase no Google Cloud (ADR 0007). Qualquer outro achado
+# nesses arquivos continua bloqueando. Liberação aprovada pelo dono do repo.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Chave de API do Firebase no google-services.json (pública por desenho, ADR 0007)"
+# A mesma chave casa com a regra específica e com a genérica; o AND exige
+# o arquivo certo E o formato de chave do Google, então outro valor
+# qualquer nesses arquivos continua bloqueando.
+targetRules = ["gcp-api-key", "generic-api-key"]
+condition = "AND"
+paths = ['''^android/app/src/(dev|prod)/google-services\.json$''']
+regexTarget = "secret"
+regexes = ['''^AIza[0-9A-Za-z_-]{35}$''']

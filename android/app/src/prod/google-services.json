@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "748924715336",
+    "project_id": "lista-da-casa-prod",
+    "storage_bucket": "lista-da-casa-prod.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:748924715336:android:1dea92632e334824ac337d",
+        "android_client_info": {
+          "package_name": "br.com.oissac.listadacasa"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "748924715336-v5scvd304m90f8b2qdq9c1hljepo1b3o.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBAJqsKmCmzhF4OpxO_erzdN4ZFWmQ29Uk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "748924715336-v5scvd304m90f8b2qdq9c1hljepo1b3o.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

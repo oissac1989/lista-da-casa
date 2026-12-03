@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "lista-da-casa-dev",
+    "dev": "lista-da-casa-dev",
+    "prod": "lista-da-casa-prod"
+  }
+}

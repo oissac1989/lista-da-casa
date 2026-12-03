@@ -18,8 +18,8 @@ App Android (Flutter + Firebase) para a família montar listas de compras juntas
 - Comandos (valem a partir da fase 1, na raiz do projeto):
   - **check**: `dart format --output=none --set-exit-if-changed . && dart analyze --fatal-infos`
   - **test**: `flutter test` (domínio e widgets) · testes das Security Rules no emulador a partir da fase 3
-  - **build**: `flutter build apk --release`
-  - **dev**: `flutter run` (celular por USB ou emulador; `flutter devices` lista os dois)
+  - **build**: `flutter build apk --release --flavor prod` (exige `android/key.properties`; `--flavor dev` usa a chave de debug)
+  - **dev**: `flutter run` (flavor dev; celular por USB ou emulador; `flutter devices` lista os dois) · com Emulator Suite: `--dart-define=USE_EMULATOR=true`
 - Camadas em `lib/`: `domain` → `application` → `infrastructure` → `presentation`. O domínio não importa Flutter nem Firebase.
 
 ## Princípios
@@ -28,7 +28,7 @@ App Android (Flutter + Firebase) para a família montar listas de compras juntas
 - **Dinheiro em centavos inteiros** (ADR 0005): nunca `double` para dinheiro; arredondar só na exibição. Regras de preço/orçamento são funções puras no `domain`, com teste.
 - **Dev e prod separados** (ADR 0003): agentes e testes usam o Emulator Suite ou o projeto `lista-da-casa-dev`; o projeto prod só recebe deploy com confirmação do usuário.
 - **Usável no mercado com uma mão**: alvos ≥ 48 dp, texto grande, contraste medido nos dois temas, `Semantics`/`tooltip` em ícones; sem jargão ("Aguardando internet"). Padrões em `docs/design-system/MASTER.md`.
-- **Segurança**: segredos só em `.env` (negado ao agente em `.claude/settings.json`); toda coleção nova do Firestore ganha regra e teste de regra (membro pode, quem é de fora não pode); o campo `plano` da casa só o servidor grava; nenhuma credencial real em instância de teste. As chaves do `firebase_options.dart` não são segredo: quem protege os dados são as Security Rules.
+- **Segurança**: segredos só em `.env` (negado ao agente em `.claude/settings.json`); toda coleção nova do Firestore ganha regra e teste de regra (membro pode, quem é de fora não pode); o campo `plano` da casa só o servidor grava; nenhuma credencial real em instância de teste. A chave de API do `google-services.json` (ADR 0007) não é segredo: quem protege os dados são as Security Rules.
 - **Código de terceiros no agente** (skills, plugins, MCP): só depois da `/vetar-skill` e registrado em `docs/skills-instaladas.md`; política em `docs/politica-skills-de-terceiros.md`.
 
 ## Validação, pelo tamanho da mudança

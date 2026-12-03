@@ -6,7 +6,7 @@ App Android para a família montar as listas de compras juntas: em tempo real, *
 
 Feito em **Flutter** com **Firebase** (Auth com Google, Cloud Firestore com cache offline, Security Rules). É um projeto pessoal e de estudo, usado nos celulares de uma casa: não é publicado na Play Store.
 
-> **Estado atual: fase 1 de 12 concluída (v0.1.0).** O app abre, tem tema claro e escuro e a tela "Sobre". As listas, o login e a sincronização chegam nas próximas fases ([ROADMAP](ROADMAP.md)).
+> **Estado atual: fase 2 de 12 concluída (v0.2.0).** O app abre, entra com a conta Google (Firebase) e sai; tem tema claro e escuro e a tela "Sobre". As listas e a sincronização chegam nas próximas fases ([ROADMAP](ROADMAP.md)).
 
 ## O que o app vai fazer (v1)
 - Várias listas compartilhadas por uma "casa" (família), atualizadas ao vivo em todos os celulares.
@@ -29,17 +29,31 @@ O que esta fase entregou, e por quê:
 | Tela "Sobre" com a versão instalada | Primeiro fluxo completo pelas quatro camadas. |
 | Lints estritos, CI no GitHub Actions e hook de lint no Claude Code | Erro de formatação ou de análise aparece na hora, não depois. |
 
-Testes: 59 testes de domínio, tema (contraste WCAG nos dois temas), widgets (alvos de toque, rótulos, fonte a 200%) e arquitetura.
+Testes (na fase 1): 59 testes de domínio, tema (contraste WCAG nos dois temas), widgets (alvos de toque, rótulos, fonte a 200%) e arquitetura.
+
+## Fase 2: Firebase e login
+
+| Entrega | Para quê |
+|---|---|
+| Projetos Firebase `lista-da-casa-dev` e `lista-da-casa-prod` ([ADR 0003](docs/decisions/0003-firebase-com-projetos-dev-e-prod.md)) | Testes nunca tocam os dados da família. |
+| Flavors Android `dev` (padrão, "Lista da Casa DEV") e `prod` | Os dois apps convivem no celular, cada um com seu projeto; `flutter run` sem nada cai no dev. |
+| Configuração por `google-services.json` de cada flavor ([ADR 0007](docs/decisions/0007-configuracao-do-firebase-por-flavor.md)) | O Gradle escolhe o projeto certo; sem código de seleção. |
+| Login com Google e "Sair da conta" | Mostrar quem adicionou cada item; a sessão fica guardada e o app abre logado sem rede. |
+| Emulator Suite + usuários de teste (dono, membro, de fora) | Testar login e, na fase 3, as Security Rules sem tocar a nuvem e sem conta real. |
+| Firestore com tudo bloqueado | Nada fica aberto até as regras de verdade (fase 3). |
+
+A chave de API dentro do `google-services.json` não é segredo: ela identifica o projeto. Quem protege os dados são as Security Rules, e a chave fica restrita às APIs do Firebase no Google Cloud.
 
 ## Como rodar
 Pré-requisitos e instalação no Windows: [docs/ambiente-windows.md](docs/ambiente-windows.md) (Flutter stable, Android SDK + NDK, JDK 21).
 
 ```bash
 flutter pub get
-flutter run                     # emulador ou celular por USB (flutter devices lista)
+flutter run                     # flavor dev, emulador ou celular por USB (flutter devices lista)
+flutter run --dart-define=USE_EMULATOR=true   # com o Emulator Suite (ver docs/ambiente-windows.md, 6.1)
 flutter test                    # testes
 dart format --output=none --set-exit-if-changed . && dart analyze --fatal-infos   # check
-flutter build apk --release     # APK
+flutter build apk --release --flavor prod   # APK da família (exige android/key.properties)
 ```
 
 ## Princípios do projeto
