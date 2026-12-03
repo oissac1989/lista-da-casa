@@ -20,6 +20,9 @@ App Android (Flutter + Firebase) para a família montar listas de compras juntas
   - **test**: `flutter test` (domínio e widgets) · testes das Security Rules no emulador a partir da fase 3
   - **build**: `flutter build apk --release --flavor prod` (exige `android/key.properties`; `--flavor dev` usa a chave de debug)
   - **dev**: `flutter run` (flavor dev; celular por USB ou emulador; `flutter devices` lista os dois) · com Emulator Suite: `--dart-define=USE_EMULATOR=true`
+- **Fechar o emulador ao terminar o uso** (agente e subagentes), também quando a tarefa falhar, para não deixar memória e portas ocupadas. Vale para o que foi aberto na tarefa; o que o usuário já tinha aberto continua ligado.
+  - Android: `adb emu kill` (com mais de um, `adb -s <id> emu kill`, id tirado do `adb devices`).
+  - Emulator Suite: parar a tarefa em segundo plano que o iniciou e conferir com `netstat -ano | grep -E ':(9099|8085|4000) .*LISTENING'`; se sobrar processo, `taskkill //PID <pid> //T //F`.
 - Camadas em `lib/`: `domain` → `application` → `infrastructure` → `presentation`. O domínio não importa Flutter nem Firebase.
 
 ## Princípios
