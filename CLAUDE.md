@@ -41,7 +41,7 @@ App Android (Flutter + Firebase) para a família montar listas de compras juntas
 - **Média** (poucos arquivos, sem fluxo, tela ou migração nova): skill `/verify`.
 - **Grande** (domínio, regras do Firestore, telas, modelo de dados): subagente `agent-qa` com um resumo curto (o que mudou e por quê, arquivos, fluxos, riscos); corrija o que ele reportar e rode de novo até APROVADO. Depois, para telas, `agent-ux`.
 - `code-reviewer` (somente leitura) antes do commit de mudança relevante; `security-auditor` ao mexer em login, Security Rules, Cloud Functions, upload ou comandos de sistema, e antes de publicar no projeto prod.
-- O navegador (Playwright) é compartilhado: `agent-qa` e `agent-ux` rodam **um de cada vez**.
+- O emulador Android é compartilhado: `agent-qa` e `agent-ux` rodam **um de cada vez**. O `agent-ux` não liga nada: quem o chama deixa emulador, Emulator Suite e app dev rodando e fecha depois.
 
 ## Fases
 
