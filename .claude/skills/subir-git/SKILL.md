@@ -1,10 +1,10 @@
 ---
-name: entregar
-description: Entrega o trabalho de Lista da Casa — valida, faz commit no branch, merge na main e push para o GitHub, com confirmação antes do merge e antes do push. Só roda quando o usuário digita /entregar.
+name: subir-git
+description: Entrega o trabalho de Lista da Casa — valida, faz commit no branch, merge na main e push para o GitHub, com confirmação antes do merge e antes do push. Só roda quando o usuário digita /subir-git.
 disable-model-invocation: true
 ---
 
-# Entregar — commit, merge e push
+# Subir para o Git — commit, merge e push
 
 `$ARGUMENTS` (opcional) descreve a mudança; use na mensagem e no nome do branch.
 
