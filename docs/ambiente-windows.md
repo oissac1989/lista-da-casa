@@ -116,6 +116,8 @@ npm ci --ignore-scripts  # só na primeira vez ou quando o package-lock.json mud
 npm run emulator
 ```
 
+O bloco `overrides` de `firestore-tests/package.json` força versões corrigidas de dependências indiretas do `firebase-tools` e do `firebase` (alertas de 2026-12-04). Ao atualizar um dos dois, tente remover o bloco; `npm audit` e `npm run emulator` mostram se ainda é preciso. Com essas versões forçadas, só o emulador do Firestore foi testado nesta cópia: faça deploy com o `firebase` global, nunca a partir de `firestore-tests/`.
+
 Dois aparelhos com um AVD só: abra duas vezes com `emulator -avd Medium_Phone_API_37.0 -read-only`.
 
 Registrar a impressão digital de uma chave nova (ex.: keystore de release) no Firebase:
