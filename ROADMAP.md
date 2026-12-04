@@ -66,12 +66,25 @@ Estas observações apontam riscos a resolver nas fases indicadas. Não alteram 
 
 ---
 
-## [ ] Fase 3 — Casa e convite · `fase-3-casa-convite`
+## [x] Fase 3 — Casa e convite · `fase-3-casa-convite`
 **Entregas:** criar casa, convidar por link ou código, ver membros. Security Rules e testes de regra.
 **Pronto quando:** dois aparelhos (emuladores ou celular) na mesma casa e os testes de regra passando.
+**Concluída em 2026-12-03 (v0.3.0), CI verde no GitHub:** criar casa, entrar por código ou QR code, convite de 7 dias, membros, remover (só o dono), sair passando a posse (ADR 0008). Security Rules de casa e convite com 25 testes no emulador, também na CI. 157 testes do app. Dois emuladores na mesma casa conferidos pelo agent-qa (APROVADO); achados de segurança e revisão corrigidos; do agent-ux, corrigidos os médios das telas novas, menos os dois listados abaixo (os ajustes finais de tela passaram nos testes; no emulador só o teclado em "Sua casa" foi reconferido).
+- Desvio do plano: sem `users/{uid}.casas[]`; "minha casa" é uma consulta em `households` (ADR 0008). Sem link de convite.
+
+**Pendências:**
+- Publicar `firestore.rules` no projeto dev (`firebase deploy --only firestore:rules --project dev`), com confirmação: sem isso, o app dev na nuvem não cria nem lê casa. No prod, só na entrega.
+- Não testado: leitura de um QR code real pela câmera e celular físico.
+- UX (média): em "Sua casa", quem foi convidado vê "Criar casa" (preenchido) mais forte que "Entrar"; o teclado já não cobre "Entrar", falta resolver a hierarquia.
+- UX: "Sair da conta" sai com um toque, ao lado de "Casa e membros"; no Início vazio falta um botão "Convidar alguém".
+- UX (baixa): instrução e botão "Digitar o código" no leitor com câmera negada; aviso para QR que não é convite; títulos com `Semantics(header: true)` e código soletrado para leitor de tela; aviso de sucesso ao gerar convite e remover; barra "Aguarde…" fixa no topo; cor do botão "Entrar" conforme o MASTER.
+- Sem casa, abrir o app sem rede fica em "Procurando sua casa…"; sessão inválida também (a saída é "Sair da conta").
+- Antes das listas (fase 4): o id de uma casa apagada pode ser recriado por quem o conhece e passaria a ler subcoleções que sobraram.
+- Antes do prod (fase 12): App Check, tirar `localhost` dos domínios autorizados do Auth e decidir se sair da conta limpa o cache local.
+- Seguem abertas as pendências da fase 2 (keystore, restrição da chave de API, Storage).
 
 **Prompt da próxima fase:**
-> Fase 4 da Lista da Casa: várias listas. Leia `CLAUDE.md`, `ROADMAP.md` (fase 4) e os ADRs 0003 e 0004. Crie a branch `fase-4-listas`. Implemente a tela Início (tela 3 do protótipo): criar, renomear, arquivar e excluir listas (Mercado, Farmácia, Churrasco), com ícone, quantidade de itens faltando e tempo real. Exclusão com confirmação do Material 3. Regras e testes de regra para `households/{casaId}/lists`. Listeners só na tela aberta (ADR 0004). Pronto quando uma lista criada num aparelho aparecer no outro. Valide com o `agent-qa` e o `agent-ux`.
+> Fase 4 da Lista da Casa: várias listas. Leia `CLAUDE.md`, `ROADMAP.md` (fase 4) e os ADRs 0003 e 0004. Crie a branch `fase-4-listas`. Implemente a tela Início (tela 3 do protótipo): criar, renomear, arquivar e excluir listas (Mercado, Farmácia, Churrasco), com ícone, quantidade de itens faltando e tempo real. Exclusão com confirmação do Material 3. Regras e testes de regra para `households/{casaId}/lists` (em `firestore-tests/`). Antes, resolva a pendência da fase 3 sobre casa apagada (id recriado e subcoleções que sobram) e registre a decisão em ADR. Listeners só na tela aberta (ADR 0004). Pronto quando uma lista criada num aparelho aparecer no outro. Valide com o `agent-qa` e o `agent-ux`.
 
 ---
 

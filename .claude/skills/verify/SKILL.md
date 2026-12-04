@@ -18,7 +18,7 @@ flutter test --reporter=failures-only $ARGUMENTS 2>&1 | tail -40
 - Formatação reprovada: rode `dart format .`, confira o diff e repita.
 - Problema do `dart analyze` (inclusive `info`): corrija o código; `// ignore:` só com motivo escrito na mesma linha.
 - Teste falhou: rode só ele (`flutter test <arquivo> --plain-name "<nome>"`) e diga se é defeito no código ou teste desatualizado por mudança intencional. Nunca use `skip` para passar.
-- Testes das Security Rules (a partir da fase 3) rodam no Emulator Suite; se a mudança tocou `firestore.rules`, rode-os também.
+- Testes das Security Rules (a partir da fase 3) rodam no Emulator Suite; se a mudança tocou `firestore.rules`, rode `npm run emulator` em `firestore-tests/`.
 
 ## Relatório
 ```

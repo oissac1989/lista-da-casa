@@ -100,13 +100,23 @@ Com o Emulator Suite (Firebase no PC, sem tocar na nuvem):
 
 ```powershell
 firebase emulators:start --only auth,firestore   # terminal 1; painel em http://127.0.0.1:4000
-python tool/seed_emulador.py                     # terminal 2: cria dono, membro e de fora
+python tool/seed_emulador.py                     # terminal 2: cria dono, membro, de fora e a casa de teste
 flutter run --dart-define=USE_EMULATOR=true      # aparecem os botões dos usuários de teste
 ```
 
 - No emulador do Android o app chega ao PC por `10.0.2.2` (padrão). Num celular por USB: `adb reverse tcp:9099 tcp:9099` e acrescente `--dart-define=EMULATOR_HOST=127.0.0.1`.
 - Portas: Auth 9099, Firestore 8085, painel 4000, todas só em `127.0.0.1`.
 - Ao alternar o mesmo app entre emulador e nuvem, toque em "Sair da conta" antes: a sessão guardada de um não vale no outro.
+
+Testes das Security Rules (precisam de Node e JDK 21; usam a porta 8095, então rodam mesmo com o emulador do dia a dia ligado):
+
+```powershell
+cd firestore-tests
+npm ci --ignore-scripts  # só na primeira vez ou quando o package-lock.json mudar
+npm run emulator
+```
+
+Dois aparelhos com um AVD só: abra duas vezes com `emulator -avd Medium_Phone_API_37.0 -read-only`.
 
 Registrar a impressão digital de uma chave nova (ex.: keystore de release) no Firebase:
 

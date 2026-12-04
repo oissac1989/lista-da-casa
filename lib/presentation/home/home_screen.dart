@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lista_da_casa/application/auth/auth_repository.dart';
 import 'package:lista_da_casa/domain/auth/app_user.dart';
-import 'package:lista_da_casa/presentation/about/about_screen.dart';
+import 'package:lista_da_casa/domain/house/house.dart';
+import 'package:lista_da_casa/presentation/house/account_actions.dart';
+import 'package:lista_da_casa/presentation/house/members_screen.dart';
 import 'package:lista_da_casa/presentation/theme/app_theme.dart';
 
 /// Início provisório. As listas de verdade chegam na fase 4.
 class HomeScreen extends ConsumerWidget {
-  const HomeScreen({required this.user, super.key});
+  const HomeScreen({required this.user, required this.house, super.key});
 
   final AppUser user;
+  final House house;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -20,29 +22,15 @@ class HomeScreen extends ConsumerWidget {
         title: const Text('Lista da Casa'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.info_outline_rounded),
-            tooltip: 'Sobre o app',
+            icon: const Icon(Icons.group_rounded),
+            tooltip: 'Casa e membros',
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const AboutScreen()),
+              MaterialPageRoute<void>(
+                builder: (_) => MembersScreen(user: user),
+              ),
             ),
           ),
-          IconButton(
-            icon: const Icon(Icons.logout_rounded),
-            tooltip: 'Sair da conta',
-            onPressed: () async {
-              try {
-                await ref.read(authRepositoryProvider).signOut();
-              } on Object catch (e) {
-                debugPrint('sair falhou: $e');
-                if (!context.mounted) return;
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Não deu para sair agora. Tente de novo.'),
-                  ),
-                );
-              }
-            },
-          ),
+          ...accountActions(context, ref),
         ],
       ),
       body: SafeArea(
@@ -58,6 +46,7 @@ class HomeScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 4),
             Text('Listas', style: theme.textTheme.headlineMedium),
+            Text(house.nome, style: theme.textTheme.bodyLarge),
             const SizedBox(height: 22),
             Icon(
               Icons.shopping_basket_rounded,

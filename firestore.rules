@@ -1,10 +1,165 @@
 rules_version = '2';
 
-// Fase 2: ainda não há coleções. Tudo fechado por padrão: esquecer uma regra
-// deixa o dado protegido, não aberto. As regras de households/users (e os
-// testes de regra) chegam na fase 3.
+// Casa e convite (ADR 0008). Estar logado não basta: toda regra confere se a
+// pessoa é da casa. O que não está liberado aqui fica fechado, inclusive
+// `users` (até a fase 11). Testes: firestore-tests/.
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMember(house) {
+      return signedIn() && request.auth.uid in house.membros;
+    }
+
+    function validText(value, max) {
+      return value is string && value.size() <= max && value.matches('.*\\S.*');
+    }
+
+    // Mesmo alfabeto de lib/domain/house/invite_code.dart.
+    function validCode(code) {
+      return code is string && code.matches('^[A-HJKMNP-Z2-9]{8}$');
+    }
+
+    match /households/{casaId} {
+      allow get, list: if isMember(resource.data);
+
+      // `hasOnly` deixa de fora `plano`, que só o servidor grava.
+      allow create: if signedIn() && validNewHouse(request.resource.data);
+
+      allow update: if signedIn()
+        && (joins() || changesInvite() || leaves() || ownerLeaves()
+            || ownerRemoves());
+
+      // Só quando o dono é a única pessoa.
+      allow delete: if signedIn()
+        && resource.data.donoUid == request.auth.uid
+        && resource.data.membros.size() == 1;
+
+      function validNewHouse(house) {
+        return house.keys().hasOnly(
+            ['nome', 'donoUid', 'membros', 'perfis', 'criadoEm'])
+          && validText(house.nome, 40)
+          && house.donoUid == request.auth.uid
+          && house.membros == [request.auth.uid]
+          && house.perfis.keys().hasOnly([request.auth.uid])
+          && house.perfis[request.auth.uid].keys().hasOnly(['nome', 'entrouEm'])
+          && validText(house.perfis[request.auth.uid].nome, 60)
+          && house.perfis[request.auth.uid].entrouEm == request.time
+          && house.criadoEm == request.time;
+      }
+
+      function changed() {
+        return request.resource.data.diff(resource.data).affectedKeys();
+      }
+
+      function changedProfiles() {
+        return request.resource.data.perfis.diff(resource.data.perfis)
+          .affectedKeys();
+      }
+
+      // Quem saiu da lista de membros nesta escrita.
+      function removed() {
+        return resource.data.membros.toSet()
+          .difference(request.resource.data.membros.toSet());
+      }
+
+      function removesExactlyOne() {
+        return request.resource.data.membros.size()
+            == resource.data.membros.size() - 1
+          && resource.data.membros.hasAll(request.resource.data.membros)
+          // O perfil de quem sai é apagado, nunca reescrito.
+          && changedProfiles() == removed()
+          && request.resource.data.perfis.diff(resource.data.perfis)
+              .removedKeys() == removed();
+      }
+
+      // Entrar: acrescenta só a si mesmo, mostrando o código dentro do perfil
+      // novo (que por ser novo é obrigatoriamente escrito nesta requisição).
+      function joins() {
+        let uid = request.auth.uid;
+        let before = resource.data;
+        let after = request.resource.data;
+        return !(uid in before.membros)
+          && !(uid in before.perfis)
+          && changed().hasOnly(['membros', 'perfis'])
+          && after.membros.size() == before.membros.size() + 1
+          && after.membros.size() <= 20
+          && after.membros.hasAll(before.membros)
+          && uid in after.membros
+          && changedProfiles() == [uid].toSet()
+          && after.perfis[uid].keys().hasOnly(['nome', 'entrouEm', 'convite'])
+          && validText(after.perfis[uid].nome, 60)
+          && after.perfis[uid].entrouEm == request.time
+          && 'convite' in before
+          && after.perfis[uid].convite == before.convite.codigo
+          && request.time < before.convite.expiraEm;
+      }
+
+      // Qualquer membro gera ou cancela o convite.
+      function changesInvite() {
+        return isMember(resource.data)
+          && changed().hasOnly(['convite'])
+          && (!('convite' in request.resource.data)
+              || validInvite(request.resource.data.convite));
+      }
+
+      function validInvite(invite) {
+        return invite.keys().hasOnly(['codigo', 'expiraEm'])
+          && validCode(invite.codigo)
+          && invite.expiraEm is timestamp
+          && invite.expiraEm > request.time
+          // 7 dias no app; a folga cobre relógio de celular adiantado.
+          && invite.expiraEm <= request.time + duration.value(8, 'd');
+      }
+
+      function leaves() {
+        return isMember(resource.data)
+          && resource.data.donoUid != request.auth.uid
+          && changed().hasOnly(['membros', 'perfis'])
+          && removesExactlyOne()
+          && removed() == [request.auth.uid].toSet();
+      }
+
+      function ownerLeaves() {
+        return resource.data.donoUid == request.auth.uid
+          && changed().hasOnly(['membros', 'perfis', 'donoUid'])
+          && removesExactlyOne()
+          && removed() == [request.auth.uid].toSet()
+          && request.resource.data.donoUid in request.resource.data.membros;
+      }
+
+      // Remover outra pessoa cancela o convite, para ela não voltar com ele.
+      function ownerRemoves() {
+        return resource.data.donoUid == request.auth.uid
+          && changed().hasOnly(['membros', 'perfis', 'convite'])
+          && !('convite' in request.resource.data)
+          && removesExactlyOne()
+          && !(request.auth.uid in removed());
+      }
+    }
+
+    // Ponteiro código → casa. Lê quem sabe o código exato; ninguém lista.
+    match /invites/{codigo} {
+      allow get: if signedIn();
+      // Nunca apagado: um código já usado não pode apontar para outra casa.
+      allow list, update, delete: if false;
+
+      allow create: if signedIn()
+        && validCode(codigo)
+        && request.resource.data.keys().hasOnly(['casaId'])
+        && request.resource.data.casaId is string
+        && isMember(houseAfter(request.resource.data.casaId))
+        && houseAfter(request.resource.data.casaId).convite.codigo == codigo;
+
+      function houseAfter(casaId) {
+        return getAfter(/databases/$(database)/documents/households/$(casaId))
+          .data;
+      }
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

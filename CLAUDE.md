@@ -17,7 +17,7 @@ App Android (Flutter + Firebase) para a família montar listas de compras juntas
 - Ambiente: `docs/ambiente-windows.md`.
 - Comandos (valem a partir da fase 1, na raiz do projeto):
   - **check**: `dart format --output=none --set-exit-if-changed . && dart analyze --fatal-infos`
-  - **test**: `flutter test` (domínio e widgets) · testes das Security Rules no emulador a partir da fase 3
+  - **test**: `flutter test` (domínio e widgets) · Security Rules: `npm run emulator` em `firestore-tests/`
   - **build**: `flutter build apk --release --flavor prod` (exige `android/key.properties`; `--flavor dev` usa a chave de debug)
   - **dev**: `flutter run` (flavor dev; celular por USB ou emulador; `flutter devices` lista os dois) · com Emulator Suite: `--dart-define=USE_EMULATOR=true`
 - **Fechar o emulador ao terminar o uso** (agente e subagentes), também quando a tarefa falhar, para não deixar memória e portas ocupadas. Vale para o que foi aberto na tarefa; o que o usuário já tinha aberto continua ligado.

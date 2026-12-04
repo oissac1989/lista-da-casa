@@ -4,9 +4,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_da_casa/application/app_info/app_version_providers.dart';
 import 'package:lista_da_casa/application/auth/auth_repository.dart';
+import 'package:lista_da_casa/application/house/house_repository.dart';
 import 'package:lista_da_casa/domain/app_info/app_version.dart';
 import 'package:lista_da_casa/domain/auth/app_user.dart';
 import 'package:lista_da_casa/domain/auth/auth_failure.dart';
+import 'package:lista_da_casa/domain/house/house.dart';
+import 'package:lista_da_casa/domain/house/house_failure.dart';
 import 'package:lista_da_casa/presentation/app.dart';
 
 const testUser = AppUser(
@@ -14,6 +17,93 @@ const testUser = AppUser(
   nome: 'Maria Teste',
   email: 'maria@exemplo.test',
 );
+
+final testHouse = House(
+  id: 'casa',
+  nome: 'Nossa casa',
+  donoUid: testUser.uid,
+  membros: [
+    Member(uid: testUser.uid, nome: 'Maria Teste', entrouEm: DateTime(2026)),
+    Member(uid: 'u2', nome: 'Beto', entrouEm: DateTime(2026, 10, 12)),
+  ],
+);
+
+/// Casa falsa, em memória. Registra as chamadas; `failNext` faz a próxima
+/// ação falhar.
+class FakeHouseRepository implements HouseRepository {
+  FakeHouseRepository([HouseState? initial])
+    : _state = initial ?? InHouse(testHouse);
+
+  HouseState _state;
+  final _changes = StreamController<HouseState>.broadcast();
+  final calls = <String>[];
+  HouseFailure? failNext;
+  Completer<void>? hold;
+
+  /// Erro ao escutar a casa (ex.: leitura negada).
+  Error? watchError;
+
+  void emit(HouseState state) {
+    _state = state;
+    _changes.add(state);
+  }
+
+  @override
+  Stream<HouseState> watchMyHouse(String uid) async* {
+    final error = watchError;
+    if (error != null) throw error;
+    yield _state;
+    yield* _changes.stream;
+  }
+
+  Future<void> _act(String call) async {
+    calls.add(call);
+    if (hold != null) await hold!.future;
+    final failure = failNext;
+    if (failure != null) {
+      failNext = null;
+      throw failure;
+    }
+  }
+
+  @override
+  Future<void> createHouse({required String nome, required AppUser owner}) =>
+      _act('create $nome ${owner.uid}');
+
+  @override
+  Future<void> joinHouse({required String code, required AppUser user}) =>
+      _act('join $code ${user.uid}');
+
+  @override
+  Future<void> renewInvite(String houseId) => _act('renew $houseId');
+
+  @override
+  Future<void> revokeInvite(String houseId) => _act('revoke $houseId');
+
+  @override
+  Future<void> removeMember({required String houseId, required String uid}) =>
+      _act('remove $uid');
+
+  @override
+  Future<void> leaveHouse({
+    required String houseId,
+    required String uid,
+    String? newOwnerUid,
+    bool deleteIfAlone = false,
+  }) {
+    lastDeleteIfAlone = deleteIfAlone;
+    return _act('leave $uid $newOwnerUid');
+  }
+
+  bool? lastDeleteIfAlone;
+}
+
+class FakeInviteSharer implements InviteSharer {
+  final shared = <String>[];
+
+  @override
+  Future<void> share(String text) async => shared.add(text);
+}
 
 class FakeVersionSource implements AppVersionSource {
   FakeVersionSource([Future<AppVersion> Function()? result])
@@ -102,15 +192,19 @@ class FakeAuthRepository implements AuthRepository {
 }
 
 /// O app inteiro com as dependências falsas.
-Widget testApp({AuthRepository? auth, AppVersionSource? version}) =>
-    ProviderScope(
-      overrides: [
-        authRepositoryProvider.overrideWithValue(
-          auth ?? FakeAuthRepository(signedIn: testUser),
-        ),
-        appVersionSourceProvider.overrideWithValue(
-          version ?? FakeVersionSource(),
-        ),
-      ],
-      child: const ListaDaCasaApp(),
-    );
+Widget testApp({
+  AuthRepository? auth,
+  AppVersionSource? version,
+  HouseRepository? houses,
+  InviteSharer? sharer,
+}) => ProviderScope(
+  overrides: [
+    authRepositoryProvider.overrideWithValue(
+      auth ?? FakeAuthRepository(signedIn: testUser),
+    ),
+    houseRepositoryProvider.overrideWithValue(houses ?? FakeHouseRepository()),
+    inviteSharerProvider.overrideWithValue(sharer ?? FakeInviteSharer()),
+    appVersionSourceProvider.overrideWithValue(version ?? FakeVersionSource()),
+  ],
+  child: const ListaDaCasaApp(),
+);

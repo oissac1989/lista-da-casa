@@ -40,3 +40,30 @@ jobs:
 
       - name: Testes
         run: flutter test --reporter=github
+
+  regras-do-firestore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # O Emulator Suite exige Java 21.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Dependências
+        # Sem scripts de instalação de terceiros; os testes não precisam deles.
+        run: npm ci --ignore-scripts
+        working-directory: firestore-tests
+
+      - name: Testes das Security Rules no emulador
+        run: npm run emulator
+        working-directory: firestore-tests
