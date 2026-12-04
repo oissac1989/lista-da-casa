@@ -68,3 +68,10 @@ abstract final class AppColors {
     outlineVariant: Color(0xFF343A32),
   );
 }
+
+/// O QR code é sempre escuro sobre claro, nos dois temas: muitos leitores
+/// não entendem o código invertido.
+abstract final class QrColors {
+  static const background = Color(0xFFFFFFFF);
+  static const foreground = Color(0xFF1A1C19);
+}

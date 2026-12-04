@@ -38,3 +38,7 @@ key.properties
 # Firebase (cache local do CLI e dados exportados do emulador)
 .firebase/
 emulator-data/
+
+# Testes das Security Rules
+firestore-tests/node_modules/
+firestore-tests/*.log

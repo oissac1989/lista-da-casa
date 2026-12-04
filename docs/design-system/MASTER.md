@@ -144,6 +144,13 @@ Animar só a transformação e a opacidade. No Flutter, use `AnimatedOpacity` ou
   - **Carregando e erro:** ainda não desenhados. Ver a dívida conhecida.
 - **Confirmação destrutiva**, como excluir uma lista ou sair da casa: diálogo do Material 3 com o botão destrutivo em cor de erro. Ainda não desenhada.
 
+## Casa e convite (fase 3, no código)
+- **Início:** o ícone "Casa e membros" na barra leva à tela 11. A navegação inferior do protótipo chega com o orçamento (fase 10).
+- **Tela 11:** só convite, membros e "Sair da casa"; as configurações chegam com as fases delas.
+- **QR code:** sempre escuro sobre branco, nos dois temas (`QrColors`), para ser lido.
+- **Confirmação destrutiva:** `AlertDialog` com "Cancelar" e um `FilledButton` em `error`/`onError`, lado a lado (`minimumSize` 96 × 48, porque o tema estica os botões).
+- **Espera pela casa:** indicador e "Procurando sua casa…", avisando que a primeira vez no aparelho precisa de internet.
+
 ## Tema futuro: aquarela (guardado, fora da v1)
 Decisão do usuário: oferecer depois como tema opcional em Configurações, ao lado do claro e do escuro. O protótipo está nas telas A1 a A3 de [`docs/design/prototipo/`](../design/prototipo/README.md), com as pinturas em `imagens/aquarela/`.
 - **Cores:**
