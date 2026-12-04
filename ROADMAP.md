@@ -69,12 +69,11 @@ Estas observações apontam riscos a resolver nas fases indicadas. Não alteram 
 ## [x] Fase 3 — Casa e convite · `fase-3-casa-convite`
 **Entregas:** criar casa, convidar por link ou código, ver membros. Security Rules e testes de regra.
 **Pronto quando:** dois aparelhos (emuladores ou celular) na mesma casa e os testes de regra passando.
-**Concluída em 2026-12-03 (v0.3.0):** criar casa, entrar por código ou QR code, convite de 7 dias, membros, remover (só o dono), sair passando a posse (ADR 0008). Security Rules de casa e convite com 25 testes no emulador, também na CI. 157 testes do app. Dois emuladores na mesma casa conferidos pelo agent-qa (APROVADO); achados de segurança e revisão corrigidos; do agent-ux, corrigidos os médios das telas novas, menos os dois listados abaixo (os ajustes finais de tela passaram nos testes; no emulador só o teclado em "Sua casa" foi reconferido).
+**Concluída em 2026-12-03 (v0.3.0), CI verde no GitHub:** criar casa, entrar por código ou QR code, convite de 7 dias, membros, remover (só o dono), sair passando a posse (ADR 0008). Security Rules de casa e convite com 25 testes no emulador, também na CI. 157 testes do app. Dois emuladores na mesma casa conferidos pelo agent-qa (APROVADO); achados de segurança e revisão corrigidos; do agent-ux, corrigidos os médios das telas novas, menos os dois listados abaixo (os ajustes finais de tela passaram nos testes; no emulador só o teclado em "Sua casa" foi reconferido).
 - Desvio do plano: sem `users/{uid}.casas[]`; "minha casa" é uma consulta em `households` (ADR 0008). Sem link de convite.
 
 **Pendências:**
 - Publicar `firestore.rules` no projeto dev (`firebase deploy --only firestore:rules --project dev`), com confirmação: sem isso, o app dev na nuvem não cria nem lê casa. No prod, só na entrega.
-- Conferir a CI no GitHub depois do push (o job das Security Rules é novo).
 - Não testado: leitura de um QR code real pela câmera e celular físico.
 - UX (média): em "Sua casa", quem foi convidado vê "Criar casa" (preenchido) mais forte que "Entrar"; o teclado já não cobre "Entrar", falta resolver a hierarquia.
 - UX: "Sair da conta" sai com um toque, ao lado de "Casa e membros"; no Início vazio falta um botão "Convidar alguém".
