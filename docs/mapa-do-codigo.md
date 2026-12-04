@@ -32,7 +32,7 @@ Camadas de `lib/`: `domain` (regras puras) → `application` (interfaces e provi
 | Hook do Claude Code: format + analyze no arquivo editado | `.claude/hooks/dart_lint.py`, ligado em `.claude/settings.json` |
 | Subagentes de QA e UX no emulador Android; hook que limita o adb do `agent-ux` | `.claude/agents/agent-qa.md`, `.claude/agents/agent-ux.md`, `.claude/hooks/ux_adb.py` |
 | Validação média (`/verify`) | `.claude/skills/verify/SKILL.md` |
-| Commit, merge e push com confirmação (`/entregar`) | `.claude/skills/entregar/SKILL.md` |
+| Commit, merge e push com confirmação (`/subir-git`) | `.claude/skills/subir-git/SKILL.md` |
 | Regra de UI e acessibilidade | `.claude/rules/ui-acessibilidade.md` |
 
 ## Firebase
