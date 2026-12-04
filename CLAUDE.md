@@ -53,6 +53,14 @@ App Android (Flutter + Firebase) para a família montar listas de compras juntas
 - Commits em pt-BR, título no presente ("Adiciona…", "Corrige…"). Nunca `--force` nem `--no-verify`.
 - `.env`, keystore (`*.jks`, `key.properties`) e credenciais nunca vão para o git (conferir o `.gitignore`).
 
+## Respostas fáceis de executar
+
+- Tarefa do usuário com mais de um passo: lista numerada, uma ação por passo.
+- Trabalho em etapas: diga onde estamos ("passo 3 de 5 pronto; próximo: …").
+- Ao concluir, diga o que passou a funcionar e como o usuário testa.
+- Se algo depender do usuário, termine com uma única próxima ação, pequena e concreta.
+- Após três correções sem sucesso, pare, diga qual suposição pode estar errada e faça uma pergunta de diagnóstico.
+
 ## Economia de tokens
 
 - Leia só o trecho necessário (`offset`/`limit`, `grep`) em vez de arquivos inteiros; não releia arquivo que acabou de editar.
