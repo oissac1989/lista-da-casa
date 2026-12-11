@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Casa e convite (ADR 0008). Estar logado não basta: toda regra confere se a
+// Casa e convite (ADRs 0008 e 0009). Estar logado não basta: toda regra confere se a
 // pessoa é da casa. O que não está liberado aqui fica fechado, inclusive
 // `users` (até a fase 11). Testes: firestore-tests/.
 service cloud.firestore {
@@ -31,12 +31,11 @@ service cloud.firestore {
 
       allow update: if signedIn()
         && (joins() || changesInvite() || leaves() || ownerLeaves()
-            || ownerRemoves());
+            || ownerRemoves() || ownerCloses());
 
-      // Só quando o dono é a única pessoa.
-      allow delete: if signedIn()
-        && resource.data.donoUid == request.auth.uid
-        && resource.data.membros.size() == 1;
+      // O documento nunca é apagado: o id voltaria a ficar livre, e quem o
+      // recriasse leria as subcoleções que sobraram (ADR 0009).
+      allow delete: if false;
 
       function validNewHouse(house) {
         return house.keys().hasOnly(
@@ -138,6 +137,16 @@ service cloud.firestore {
           && !('convite' in request.resource.data)
           && removesExactlyOne()
           && !(request.auth.uid in removed());
+      }
+
+      // "Apagar a casa": o dono, sozinho, deixa o documento sem ninguém.
+      function ownerCloses() {
+        return resource.data.donoUid == request.auth.uid
+          && resource.data.membros == [request.auth.uid]
+          && changed().hasOnly(['membros', 'perfis', 'convite'])
+          && request.resource.data.membros == []
+          && request.resource.data.perfis == {}
+          && !('convite' in request.resource.data);
       }
     }
 

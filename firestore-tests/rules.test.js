@@ -1,5 +1,6 @@
-// Testes das Security Rules (ADR 0008). Rodam só no emulador, num projeto
+// Testes das Security Rules (ADRs 0008 e 0009). Rodam só no emulador, num projeto
 // "demo-", que o Firebase nunca liga a um banco de verdade.
+import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { after, before, beforeEach, describe, test } from 'node:test';
 
@@ -281,10 +282,51 @@ describe('sair, remover e passar a posse', () => {
     await assertSucceeds(updateDoc(house(db), without('dono', { donoUid: 'membro' })));
   });
 
-  test('dono sozinho apaga a casa', async () => {
+  const closed = { membros: [], perfis: {}, convite: deleteField() };
+  const leaveOwnerAlone = () =>
+    updateDoc(house(as('dono')), without('membro', { convite: deleteField() }));
+
+  test('dono sozinho fecha a casa e deixa de ler', async () => {
+    await leaveOwnerAlone();
+    await assertSucceeds(updateDoc(house(as('dono')), closed));
+    await assertFails(getDoc(house(as('dono'))));
+    const mine = await getDocs(myHouses(as('dono'), 'dono'));
+    assert.equal(mine.size, 0);
+  });
+
+  test('com outras pessoas na casa, nem o dono fecha', async () => {
+    await assertFails(updateDoc(house(as('dono')), closed));
+  });
+
+  test('quem não é o dono não fecha a casa', async () => {
+    await leaveOwnerAlone();
+    await assertFails(updateDoc(house(as('de-fora')), closed));
+    await assertFails(updateDoc(house(as('membro')), closed));
+  });
+
+  test('fechar não deixa perfil, convite nem outro campo alterado', async () => {
+    await leaveOwnerAlone();
     const db = as('dono');
-    await updateDoc(house(db), without('membro', { convite: deleteField() }));
-    await assertSucceeds(deleteDoc(house(db)));
+    await updateDoc(house(db), {
+      convite: { codigo: OTHER_CODE, expiraEm: days(7) },
+    });
+    await assertFails(updateDoc(house(db), { membros: [], perfis: {} }));
+    await assertFails(updateDoc(house(db), { membros: [], convite: deleteField() }));
+    await assertFails(updateDoc(house(db), { ...closed, nome: 'Outra' }));
+    await assertFails(updateDoc(house(db), { ...closed, donoUid: 'de-fora' }));
+  });
+
+  test('ninguém apaga o documento nem recria o id de uma casa fechada', async () => {
+    await leaveOwnerAlone();
+    await assertFails(deleteDoc(house(as('dono'))));
+    await updateDoc(house(as('dono')), closed);
+    for (const uid of ['dono', 'de-fora']) {
+      await assertFails(setDoc(house(as(uid)), newHouse(uid)));
+      await assertFails(deleteDoc(house(as(uid))));
+      await assertFails(getDoc(house(as(uid))));
+    }
+    await assertFails(join('de-fora'));
+    await assertFails(join('dono', { code: null }));
   });
 
   test('quem sai apaga o próprio perfil, não o reescreve', async () => {
@@ -312,6 +354,64 @@ describe('sair, remover e passar a posse', () => {
 
   test('nem o dono grava plano', async () => {
     await assertFails(updateDoc(house(as('dono')), { plano: 'premium' }));
+  });
+});
+
+describe('casa fechada com convite ativo', () => {
+  // O membro sai e deixa o convite valendo; o dono, sozinho, fecha.
+  beforeEach(async () => {
+    await seed();
+    await updateDoc(house(as('membro')), without('membro'));
+    await updateDoc(house(as('dono')), {
+      membros: [],
+      perfis: {},
+      convite: deleteField(),
+    });
+  });
+
+  test('o código antigo ainda é lido, mas não deixa ninguém entrar', async () => {
+    for (const uid of ['dono', 'membro', 'de-fora']) {
+      await assertSucceeds(getDoc(invite(as(uid))));
+      await assertFails(join(uid));
+    }
+  });
+
+  test('ninguém gera convite nem aponta código para a casa fechada', async () => {
+    for (const uid of ['dono', 'de-fora']) {
+      const db = as(uid);
+      const renew = writeBatch(db);
+      renew.set(invite(db, OTHER_CODE), { casaId: 'casa' });
+      renew.update(house(db), {
+        convite: { codigo: OTHER_CODE, expiraEm: days(7) },
+      });
+      await assertFails(renew.commit());
+      await assertFails(setDoc(invite(db, OTHER_CODE), { casaId: 'casa' }));
+      await assertFails(deleteDoc(invite(db)));
+    }
+  });
+
+  test('o antigo dono não se recoloca nem reativa o convite', async () => {
+    const db = as('dono');
+    await assertFails(
+      updateDoc(house(db), {
+        membros: ['dono'],
+        perfis: { dono: { nome: 'Dono', entrouEm: serverTimestamp() } },
+      }),
+    );
+    await assertFails(
+      updateDoc(house(db), {
+        convite: { codigo: OTHER_CODE, expiraEm: days(7) },
+      }),
+    );
+  });
+
+  test('some de "minha casa" e o antigo dono cria outra', async () => {
+    const db = as('dono');
+    const before = await getDocs(myHouses(db, 'dono'));
+    assert.equal(before.size, 0);
+    await assertSucceeds(setDoc(house(db, 'outra'), newHouse('dono')));
+    const after = await getDocs(myHouses(db, 'dono'));
+    assert.deepEqual(after.docs.map((d) => d.id), ['outra']);
   });
 });
 

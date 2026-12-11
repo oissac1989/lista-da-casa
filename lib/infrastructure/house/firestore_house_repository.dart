@@ -10,7 +10,7 @@ import 'package:lista_da_casa/domain/house/invite_code.dart';
 import 'package:lista_da_casa/infrastructure/house/house_mapper.dart';
 
 /// Casa no Cloud Firestore. O formato dos documentos é o que
-/// `firestore.rules` aceita (ADR 0008).
+/// `firestore.rules` aceita (ADRs 0008 e 0009).
 class FirestoreHouseRepository implements HouseRepository {
   FirestoreHouseRepository(this._db, {Random? random})
     : _random = random ?? Random.secure();
@@ -19,6 +19,7 @@ class FirestoreHouseRepository implements HouseRepository {
   final Random _random;
 
   static const _timeout = Duration(seconds: 15);
+  static const _confirmTimeout = Duration(seconds: 5);
 
   CollectionReference<Map<String, dynamic>> get _houses =>
       _db.collection('households');
@@ -121,10 +122,13 @@ class FirestoreHouseRepository implements HouseRepository {
   }) async {
     try {
       await _leave(houseId, uid, newOwnerUid, deleteIfAlone: deleteIfAlone);
-    } on HouseActionFailed {
-      // A saída pode ter sido gravada e a resposta ter se perdido: a
-      // repetição é negada porque a pessoa já não é da casa.
-      if (!await _isOutOf(houseId, uid)) rethrow;
+    } on HouseFailure catch (failure) {
+      // A saída pode ter sido gravada e a resposta ter se perdido (negada na
+      // repetição, ou sem resposta até o tempo acabar): o servidor diz se a
+      // pessoa já não é da casa.
+      final maybeSaved =
+          failure is HouseActionFailed || failure is HouseOffline;
+      if (!maybeSaved || !await _isOutOf(houseId, uid)) rethrow;
     }
   }
 
@@ -133,9 +137,12 @@ class FirestoreHouseRepository implements HouseRepository {
     try {
       final mine = await _houses
           .where('membros', arrayContains: uid)
-          .get(const GetOptions(source: Source.server));
+          .get(const GetOptions(source: Source.server))
+          .timeout(_confirmTimeout);
       return mine.docs.every((doc) => doc.id != houseId);
     } on FirebaseException {
+      return false;
+    } on TimeoutException {
       return false;
     }
   }
@@ -151,9 +158,14 @@ class FirestoreHouseRepository implements HouseRepository {
     if (data == null) return;
     final house = houseFromMap(houseId, data);
     if (house.others(uid).isEmpty) {
-      // Só apaga se foi isso que a pessoa confirmou na tela.
+      // Só fecha a casa se foi isso que a pessoa confirmou na tela.
       if (!deleteIfAlone) throw const HouseChanged();
-      tx.delete(ref);
+      // O documento fica, sem ninguém, para o id não ser recriado (ADR 0009).
+      tx.update(ref, {
+        'membros': <String>[],
+        'perfis': <String, dynamic>{},
+        'convite': FieldValue.delete(),
+      });
       return;
     }
     if (house.isOwner(uid) && newOwnerUid == null) {

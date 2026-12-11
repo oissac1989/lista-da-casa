@@ -24,7 +24,7 @@ abstract interface class HouseRepository {
   Future<void> removeMember({required String houseId, required String uid});
 
   /// Se [uid] é o dono e há outras pessoas, [newOwnerUid] é obrigatório.
-  /// Se é a única pessoa, a casa é apagada, mas só com [deleteIfAlone];
+  /// Se é a única pessoa, a casa é fechada (ADR 0009), mas só com [deleteIfAlone];
   /// se a casa mudou desde a confirmação, lança `HouseChanged`.
   Future<void> leaveHouse({
     required String houseId,
