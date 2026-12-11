@@ -4,7 +4,7 @@ publish_to: 'none'
 
 # Versão: minor por fase do ROADMAP, patch por correção. O número depois do +
 # é o versionCode do Android e só cresce.
-version: 0.3.0+3
+version: 0.3.1+4
 
 environment:
   sdk: ^3.13.7

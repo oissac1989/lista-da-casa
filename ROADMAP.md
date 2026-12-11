@@ -79,12 +79,14 @@ Estas observações apontam riscos a resolver nas fases indicadas. Não alteram 
 - UX: "Sair da conta" sai com um toque, ao lado de "Casa e membros"; no Início vazio falta um botão "Convidar alguém".
 - UX (baixa): instrução e botão "Digitar o código" no leitor com câmera negada; aviso para QR que não é convite; títulos com `Semantics(header: true)` e código soletrado para leitor de tela; aviso de sucesso ao gerar convite e remover; barra "Aguarde…" fixa no topo; cor do botão "Entrar" conforme o MASTER.
 - Sem casa, abrir o app sem rede fica em "Procurando sua casa…"; sessão inválida também (a saída é "Sair da conta").
-- Antes das listas (fase 4): o id de uma casa apagada pode ser recriado por quem o conhece e passaria a ler subcoleções que sobraram.
+- Resolvido (v0.3.1, ADR 0009): casa apagada fica fechada, sem membros, e o id não pode ser recriado.
 - Antes do prod (fase 12): App Check, tirar `localhost` dos domínios autorizados do Auth e decidir se sair da conta limpa o cache local.
-- Seguem abertas as pendências da fase 2 (keystore, restrição da chave de API, Storage).
+- Seguem abertas as pendências da fase 2 (keystore, restrição da chave de API, Storage). Em 2026-12-04, o bucket padrão do Storage respondeu 404 nos dois projetos (conferir no console é opcional) e as chaves de API aceitaram consulta sem identificação do app (sem restrição por app).
+- Resolvido (v0.3.1): ao sair da casa, se a resposta se perder e a transação estourar o tempo, o app confere no servidor (até 5 s) antes de mostrar "Sem internet".
+- Fase 11: limpar no servidor as casas fechadas e suas subcoleções (ADR 0009).
 
 **Prompt da próxima fase:**
-> Fase 4 da Lista da Casa: várias listas. Leia `CLAUDE.md`, `ROADMAP.md` (fase 4) e os ADRs 0003 e 0004. Crie a branch `fase-4-listas`. Implemente a tela Início (tela 3 do protótipo): criar, renomear, arquivar e excluir listas (Mercado, Farmácia, Churrasco), com ícone, quantidade de itens faltando e tempo real. Exclusão com confirmação do Material 3. Regras e testes de regra para `households/{casaId}/lists` (em `firestore-tests/`). Antes, resolva a pendência da fase 3 sobre casa apagada (id recriado e subcoleções que sobram) e registre a decisão em ADR. Listeners só na tela aberta (ADR 0004). Pronto quando uma lista criada num aparelho aparecer no outro. Valide com o `agent-qa` e o `agent-ux`.
+> Fase 4 da Lista da Casa: várias listas. Leia `CLAUDE.md`, `ROADMAP.md` (fase 4) e os ADRs 0003, 0004 e 0009. Crie a branch `fase-4-listas`. Implemente a tela Início (tela 3 do protótipo): criar, renomear, arquivar e excluir listas (Mercado, Farmácia, Churrasco), com ícone, quantidade de itens faltando e tempo real. Exclusão com confirmação do Material 3. Regras e testes de regra para `households/{casaId}/lists` (em `firestore-tests/`). Casa apagada fica fechada, sem membros (ADR 0009): as regras novas liberam acesso só a quem está em `membros`, com teste de que o antigo dono de uma casa fechada não lê nem grava em `lists`. Listeners só na tela aberta (ADR 0004). Pronto quando uma lista criada num aparelho aparecer no outro. Valide com o `agent-qa` e o `agent-ux`.
 
 ---
 
@@ -147,7 +149,7 @@ Estas observações apontam riscos a resolver nas fases indicadas. Não alteram 
 **Pronto quando:** números batem com as compras finalizadas.
 
 **Prompt da próxima fase:**
-> Fase 11 da Lista da Casa: aviso de ida ao mercado. Leia `CLAUDE.md`, `ROADMAP.md` (fase 11), o ADR 0003, a sequência 3 da seção 1 do `docs/plano-v1.md` e a tela 10 do protótipo. Crie a branch `fase-11-aviso`. Me guie para ativar o plano Blaze só no prod, com alerta de orçamento no Google Cloud (não faça isso sem minha confirmação). Implemente o aviso (`trips`) com dia, hora e quem vai, a faixa no Início, o registro dos tokens FCM em `users` e a Cloud Function que notifica os outros membros, testada no emulador; opção de silenciar. Avalie incluir "alguém adicionou item". Pronto quando o outro aparelho receber a notificação com o app fechado. Valide com o `agent-qa` e o `security-auditor`.
+> Fase 11 da Lista da Casa: aviso de ida ao mercado. Leia `CLAUDE.md`, `ROADMAP.md` (fase 11), o ADR 0003, a sequência 3 da seção 1 do `docs/plano-v1.md` e a tela 10 do protótipo. Crie a branch `fase-11-aviso`. Me guie para ativar o plano Blaze só no prod, com alerta de orçamento no Google Cloud (não faça isso sem minha confirmação). Implemente o aviso (`trips`) com dia, hora e quem vai, a faixa no Início, o registro dos tokens FCM em `users` e a Cloud Function que notifica os outros membros, testada no emulador; opção de silenciar. Avalie incluir "alguém adicionou item". Limpe no servidor as casas fechadas e suas subcoleções (ADR 0009). Pronto quando o outro aparelho receber a notificação com o app fechado. Valide com o `agent-qa` e o `security-auditor`.
 
 ---
 

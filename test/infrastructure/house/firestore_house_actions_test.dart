@@ -172,13 +172,16 @@ _Json _house(List<String> members) => {
 };
 
 void main() {
-  test('dono sozinho que confirmou apaga só a casa', () async {
+  test('dono sozinho que confirmou fecha a casa sem apagar nada', () async {
     final db = _Db(_house(['dono']));
 
     await FirestoreHouseRepository(db)
         .leaveHouse(houseId: 'c', uid: 'dono', deleteIfAlone: true);
 
-    expect(db.tx.log, ['get households/c', 'delete households/c']);
+    expect(db.tx.log, [
+      'get households/c',
+      'update households/c membros,perfis,convite',
+    ]);
   });
 
   test('ficou sozinho sem ter confirmado apagar: nada é escrito', () async {
