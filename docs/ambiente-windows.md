@@ -118,6 +118,8 @@ npm run emulator
 
 O bloco `overrides` de `firestore-tests/package.json` força versões corrigidas de dependências indiretas do `firebase-tools` e do `firebase` (alertas de 2026-12-04). Ao atualizar um dos dois, tente remover o bloco; `npm audit` e `npm run emulator` mostram se ainda é preciso. Com essas versões forçadas, só o emulador do Firestore foi testado nesta cópia: faça deploy com o `firebase` global, nunca a partir de `firestore-tests/`.
 
+Versão fixada em `overrides` não recebe correção sozinha: a cada alerta novo, troque o número ali. Em 2026-12-16 o `minimatch` usado pelo `glob` passou de 11.0.9 para 11.0.10 por causa do CVE-2026-141514 (gravidade baixa: um cache compartilhado podia alterar o resultado de comparações de nomes de arquivo). O app não era afetado, porque o pacote só existe nos testes.
+
 Dois aparelhos com um AVD só: abra duas vezes com `emulator -avd Medium_Phone_API_37.0 -read-only`.
 
 Registrar a impressão digital de uma chave nova (ex.: keystore de release) no Firebase:
