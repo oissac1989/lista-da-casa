@@ -90,6 +90,23 @@ Estas observações apontam riscos a resolver nas fases indicadas. Não alteram 
 
 ---
 
+## [ ] Etapa — Migrar para as práticas comuns · `migra-boas-praticas`
+Sessão própria, antes da fase 4. Não muda o app: só as instruções, os subagentes, as skills e os hooks do agente. Fonte: repositório privado `dev-best-practices` (`C:\Projetos\dev-best-practices`).
+
+**Entregas:**
+- Skills, subagentes e hooks `bp-*` instalados pelo `sync_project.py`, com a versão gravada em `.claude/bp-manifest.json`.
+- `hooks` e `env` do modelo no `.claude/settings.json`, somados às permissões atuais. `dart_lint.py` continua.
+- Seção "Neste projeto" preenchida em cada `bp-*`: Flutter, Firebase, Emulator Suite, emulador Android e o que o `security-auditor` atual sabe do projeto.
+- Itens antigos retirados depois de conferir que nada específico se perdeu: `agent-qa`, `agent-ux`, `code-reviewer`, `security-auditor`, `verify`, `subir-git`, `vetar-skill`, `readonly_git.py` e `ux_adb.py`.
+- `CLAUDE.md` (com a seção "Plugins e MCPs"), `docs/mapa-do-codigo.md`, `docs/skills-instaladas.md`, `docs/politica-skills-de-terceiros.md`, `docs/design-system/MASTER.md` e os prompts das próximas fases com os nomes novos. ADRs e plano aprovado não são reescritos.
+
+**Pronto quando:** `sync_project.py` não mostrar diferença; `bp-code-reviewer` e `bp-security-auditor` tiverem `ls` bloqueado e `git status` permitido; check e testes passarem; nenhum nome antigo sobrar fora do histórico.
+
+**Prompt desta etapa:**
+> Migre a Lista da Casa para as práticas comuns. Leia `CLAUDE.md`, esta etapa no `ROADMAP.md` e, em `C:\Projetos\dev-best-practices`, o `README.md` e o `docs/project-updates.md`. Crie a branch `migra-boas-praticas`. Rode `python C:/Projetos/dev-best-practices/tools/sync_project.py .`, me mostre o que entra e só aplique com `--apply` depois que eu aprovar. Passe o conteúdo específico dos subagentes e skills antigos para a seção "Neste projeto" dos `bp-*` e me mostre o `settings.json` antes de gravar. Teste o bloqueio pedindo `ls` e `git status` aos dois revisores. Só então retire os itens antigos e troque os nomes nos documentos e nos prompts das próximas fases. Não altere código do app nem regras do Firestore. Merge e push só com a minha confirmação.
+
+---
+
 ## [ ] Fase 4 — Várias listas · `fase-4-listas`
 **Entregas:** criar, renomear, arquivar e excluir listas com tempo real.
 **Pronto quando:** lista criada num aparelho aparece no outro.
